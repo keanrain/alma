@@ -1,0 +1,210 @@
+server-go/internal/mobilerelay/oauth.go
+  s_6ae871bee1a4ce::t_bb6d5878e220cb 204
+electron/lan-direct-server.test.ts
+  s_5dc83cd5431c04::t_7dd4823ce29971 107
+  s_5dc83cd5431c04::t_008f4ae7eb7813 116
+  s_6ae871bee1a4ce::t_4d3c51c3ce87ba 98-101,108-114
+  s_1e9ad316dd7bd1::t_9f1f81421b503c 309
+  s_6ae871bee1a4ce::t_b7e9212e237b89 94-96,115
+  s_1e9ad316dd7bd1::t_bf108d34210933 232,235-243,247-248,251,255-256,258,278-292
+  s_5dc83cd5431c04::t_1c917814c45f18 11,63,75,82-93,97,102-106,121-126,142
+server-go/internal/mobilerelay/relaysync.go
+  s_6ae871bee1a4ce::t_7119cede07e855 30,43-48,50-52,147
+server-go/internal/mobilerelay/lanpairing_test.go
+  s_6ae871bee1a4ce::t_d4f644a116d7ab 21,26-28,30-32,34-35,37-41,43-45,47-49,54,63,81-87,111-113,116,119,142,154-178,186,191,195,200-201
+  s_6ae871bee1a4ce::t_3a292bb8ac3c67 42,46,50-53,102-110,121-134,187
+  s_5dc83cd5431c04::t_09b88a3c5129fa 62,67,89,96,100,143-153,190,199
+  s_1e9ad316dd7bd1::t_9b3699f2767ec0 22-25,29,33,36,197
+  s_5067fab2c18e61::t_01c004b59e57cc 1-20,55-61,64-66,68-80,88,90-95,97-99,101,114-115,117-118,120,135-141,179-185,188-189,192-194,196,198
+server-go/internal/server/lazy.go
+  s_6ae871bee1a4ce::t_f54bbb73bebe94 469
+server-go/internal/mobilerelay/probe.go
+  s_6ae871bee1a4ce::t_81296a731be7ab 242
+server-go/internal/server/relay.go
+  s_6ae871bee1a4ce::t_0137e56646ab7f 62
+  s_1e125b55ed15d1::t_3688a03b38f7ee 61
+server-go/internal/mobilerelay/lanpairing.go
+  s_6ae871bee1a4ce::t_d71ea483d7bdbd 5,46-69
+  s_6ae871bee1a4ce::t_8e09e976257985 16
+  s_1e9ad316dd7bd1::t_03181b12071787 12-15,17-41
+  s_11ead8d65366dc::t_2c0614fc49064b 1-4,6-11,42-45
+server-go/internal/mobilerelay/mobilerelay.go
+  s_6ae871bee1a4ce::t_09bf2d59dbec54 129,167,174-176,295,299-300,311-319,321-328,335-337,417,487-489,516,521,535-537,546
+  s_1e9ad316dd7bd1::t_6aa8b15a76c99c 298
+server-go/contract/ct_mobile_relay_test.go
+  s_6ae871bee1a4ce::t_4e271f84536e07 91-92,94
+server-go/internal/mobilerelay/landirect.go
+  s_5dc83cd5431c04::t_008f4ae7eb7813 388-393,399-400
+  s_6ae871bee1a4ce::t_e1dfbd918fa877 394-398,419-440,465-467,551,778-780
+  s_1e9ad316dd7bd1::t_384c27f676c3ad 19,144-148,153-164,166-171,174-176,178,182-197
+  s_5dc83cd5431c04::t_0ede6df9da06f2 370
+electron/server.ts
+  s_6ae871bee1a4ce::t_3421ea7c5c59dc 43833,43835,43840-43843
+  s_6ae871bee1a4ce::t_8be3402cc4f3a5 170,4953,6485-6486,6562,6564,6571-6572,6634,21150-21151,43663-43670,43675,43685,43710-43717,43719,43732,43742,43746-43747,43755,43894-43895,43906-43914
+  s_5dc83cd5431c04::t_1cbb89aafecf0a 43680
+  s_1e9ad316dd7bd1::t_e4a3b51e36ef5d 43770
+electron/relay-e2e-responder.ts
+  s_6ae871bee1a4ce::t_a6cc93e0fcda77 250,275
+  s_5dc83cd5431c04::t_008f4ae7eb7813 498
+electron/lan-direct-server.ts
+  s_6ae871bee1a4ce::t_82c605dd94bb38 20-22
+  s_6ae871bee1a4ce::t_be1ca65cb85e1d 359-360,369,373,375,391-397,512,558-561,584-586
+  s_5dc83cd5431c04::t_008f4ae7eb7813 19
+  s_1e9ad316dd7bd1::t_dd68730ddd4aa1 25,72-84,92-97,102,104-106,110-118,400-403,406-407
+  s_6ae871bee1a4ce::t_cee2f9d0db8307 89
+  s_5dc83cd5431c04::t_c47465efd855d2 12,23-24,26,85-88,90-91,119,398-399,408,410-411,587
+server-go/internal/mobilerelay/relaysync_test.go
+  s_6ae871bee1a4ce::t_575d2f08336b93 66-85
+  s_1e125b55ed15d1::t_549adca3d737ba 64-65,86-91
+server-go/internal/mobilerelay/landirect_test.go
+  s_1e9ad316dd7bd1::t_e7f21ee9b11991 48
+  s_1e9ad316dd7bd1::t_7053d375d2cc83 44
+server-go/internal/mobilerelay/runtime.go
+  s_6ae871bee1a4ce::t_53e752ef9c8fa1 107
+  s_1e125b55ed15d1::t_5ff4fb2c0b8c48 106,108-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "efcba14f6ddc22074b8ca5549302faecdcd7ac13",
+  "prompts": {},
+  "sessions": {
+    "s_11ead8d65366dc": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "aed4d791-500c-4883-a38b-3f61870d0403",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_1e125b55ed15d1": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "a1e9875c-d571-4247-9a39-a9daa18ac230",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_1e9ad316dd7bd1": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "44a5eeb0-2988-4ab0-82c0-24a1dfd1396b",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_5067fab2c18e61": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "0c3811ac-2420-4a35-8873-0c020c3f9f57",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_5dc83cd5431c04": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "13c2badc-5155-4ea0-8397-612b253fbe74",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_6ae871bee1a4ce": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "f4e18b00-e67e-4097-a6d3-b93a77cab149",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  },
+  "trace_turns": {
+    "t_008f4ae7eb7813": 5,
+    "t_0137e56646ab7f": 3,
+    "t_019524e8ae9818": 3,
+    "t_03181b12071787": 2,
+    "t_07946116c3c36e": 2,
+    "t_09b88a3c5129fa": 3,
+    "t_09bf2d59dbec54": 5,
+    "t_13542522cb74e7": 2,
+    "t_17f7b52a8efc9f": 3,
+    "t_1cbb89aafecf0a": 1,
+    "t_28769b07f883be": 5,
+    "t_2cdc7f40349f27": 5,
+    "t_2cf6839d6d511a": 3,
+    "t_2e98bf20804e15": 5,
+    "t_2f52490e13949a": 2,
+    "t_3421ea7c5c59dc": 3,
+    "t_351e29652f6f0c": 2,
+    "t_365539c3d46933": 3,
+    "t_384c27f676c3ad": 2,
+    "t_3a292bb8ac3c67": 5,
+    "t_3a6738fc5654c2": 5,
+    "t_3c074b1798fbf8": 2,
+    "t_3c1aa76c0b68eb": 3,
+    "t_4a4de6a1e7fb9f": 5,
+    "t_4d3c51c3ce87ba": 3,
+    "t_4e271f84536e07": 3,
+    "t_52b6d76cbb9ceb": 5,
+    "t_533152afecb13f": 3,
+    "t_53e752ef9c8fa1": 5,
+    "t_55ea1da78d1dcb": 3,
+    "t_571bb54cc80a49": 2,
+    "t_575d2f08336b93": 5,
+    "t_59ab1c9378146a": 3,
+    "t_5d79410ec7a1c9": 2,
+    "t_5fbbf809749901": 2,
+    "t_64b9902625e1f7": 5,
+    "t_6aa8b15a76c99c": 2,
+    "t_7053d375d2cc83": 2,
+    "t_7119cede07e855": 5,
+    "t_72d411c59d174e": 3,
+    "t_79c50752208394": 5,
+    "t_7a37206986e523": 5,
+    "t_7bba843d5b3a20": 5,
+    "t_7dd4823ce29971": 1,
+    "t_81296a731be7ab": 5,
+    "t_8149dec0ad0f66": 5,
+    "t_82c605dd94bb38": 5,
+    "t_83c38908ea6fcf": 2,
+    "t_86b6ff425ff542": 2,
+    "t_86bace9f4a6b62": 3,
+    "t_8be3402cc4f3a5": 5,
+    "t_8e09e976257985": 3,
+    "t_8fc7305bb28895": 3,
+    "t_917901f3fb9c4e": 3,
+    "t_93f502d6478641": 3,
+    "t_99898d425f652a": 2,
+    "t_99c331d95e8869": 3,
+    "t_9aafec64da3c90": 3,
+    "t_9b3699f2767ec0": 2,
+    "t_9b3e1e01e074be": 1,
+    "t_9f1f81421b503c": 2,
+    "t_9f390c3ae4b0f0": 5,
+    "t_9f7f49f2b791db": 5,
+    "t_a6cc93e0fcda77": 3,
+    "t_b44d194076353d": 3,
+    "t_b59f620b96df5c": 3,
+    "t_b7e9212e237b89": 5,
+    "t_bb6d5878e220cb": 5,
+    "t_bdf8675695205a": 3,
+    "t_be1ca65cb85e1d": 3,
+    "t_bf108d34210933": 2,
+    "t_c7048ec1cfc578": 5,
+    "t_cee2f9d0db8307": 3,
+    "t_cf648313250ed4": 3,
+    "t_d4f644a116d7ab": 3,
+    "t_d71ea483d7bdbd": 3,
+    "t_db7ecf945f7ef7": 3,
+    "t_dd68730ddd4aa1": 2,
+    "t_e178733b5d647e": 5,
+    "t_e1dfbd918fa877": 3,
+    "t_e4a3b51e36ef5d": 2,
+    "t_e7996e5850a499": 2,
+    "t_e7f21ee9b11991": 2,
+    "t_e933b8a0236594": 2,
+    "t_e9fcf3804d6fb2": 5,
+    "t_f54bbb73bebe94": 5,
+    "t_fa35cb498dba95": 3
+  }
+}

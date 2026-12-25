@@ -1,0 +1,91 @@
+android-native/app/src/main/java/me/yetone/alma/relay/RelayTunnel.kt
+  s_6ae871bee1a4ce::t_4a4de6a1e7fb9f 130,732
+  s_6ae871bee1a4ce::t_86bace9f4a6b62 309-310,520-522,527,607,647-654,664,930,1713
+  s_1e9ad316dd7bd1::t_99898d425f652a 635-636,687,1774
+  s_6ae871bee1a4ce::t_cd67032d6fd711 308
+android-native/app/src/main/java/me/yetone/alma/networking/Backend.kt
+  s_6ae871bee1a4ce::t_64b9902625e1f7 323
+ios-native/Alma/Pairing/PairingLink.swift
+  s_6ae871bee1a4ce::t_28769b07f883be 5-6,19-21,33-54
+  s_1e9ad316dd7bd1::t_2f52490e13949a 16,63,182,185-188
+  s_1e9ad316dd7bd1::t_86b6ff425ff542 183-184
+  s_6ae871bee1a4ce::t_8fc7305bb28895 22
+  s_1e9ad316dd7bd1::t_48fa827813afd7 17
+  s_1e9ad316dd7bd1::t_92766290934969 64-66
+ios-native/Alma/Pairing/PairingPresence.swift
+  s_6ae871bee1a4ce::t_79c50752208394 52
+ios-native/AlmaTests/PairingLanTests.swift
+  s_5dc83cd5431c04::t_9b3e1e01e074be 69
+  s_1e9ad316dd7bd1::t_351e29652f6f0c 21-23,28-35,37-48
+  s_6ae871bee1a4ce::t_7a37206986e523 36,49-50,79
+  s_6ae871bee1a4ce::t_93f502d6478641 26-27,53,55
+  s_6ae871bee1a4ce::t_52b6d76cbb9ceb 10,19,51-52,54,56-68,71-77,80
+  s_11ead8d65366dc::t_3dfaead1b2fc1d 1-9,11-18,20,24-25,70,78,81
+ios-native/Alma/Relay/RelayTunnel.swift
+  s_6ae871bee1a4ce::t_3c1aa76c0b68eb 364,459-461,466,508,588,620-627,640,1774
+  s_6ae871bee1a4ce::t_9f390c3ae4b0f0 367,649
+  s_1e9ad316dd7bd1::t_3c074b1798fbf8 579,603-613,1833
+  s_6ae871bee1a4ce::t_d4b57c8140c3bb 365
+android-native/app/src/test/java/me/yetone/alma/pairing/PairingLanTest.kt
+  s_6ae871bee1a4ce::t_db7ecf945f7ef7 19-20,23,25,58
+  s_6ae871bee1a4ce::t_2e98bf20804e15 21-22,24,26-56
+  s_1e9ad316dd7bd1::t_83c38908ea6fcf 13-15
+  s_11ead8d65366dc::t_6d2af737398cfb 1-12,16-18,57,59
+ios-native/Alma/Networking/Backend.swift
+  s_6ae871bee1a4ce::t_2cdc7f40349f27 274
+android-native/app/src/main/java/me/yetone/alma/pairing/PairingLink.kt
+  s_1e9ad316dd7bd1::t_07946116c3c36e 190-191
+  s_6ae871bee1a4ce::t_fa35cb498dba95 25,29
+  s_1e9ad316dd7bd1::t_13542522cb74e7 11,69,189,192-193
+  s_6ae871bee1a4ce::t_3a6738fc5654c2 5-6,24,28,37-44,48-68
+  s_1e9ad316dd7bd1::t_9300e5d0791c44 10
+  s_1e9ad316dd7bd1::t_2fadc853158ad6 12
+  s_6ae871bee1a4ce::t_7b92176c5e83d3 23
+  s_1e9ad316dd7bd1::t_acc1f3b2ff7bee 70-72
+android-native/app/src/main/java/me/yetone/alma/pairing/PairingPresence.kt
+  s_6ae871bee1a4ce::t_8149dec0ad0f66 49
+android-native/app/src/main/java/me/yetone/alma/relay/LanDirect.kt
+  s_11ead8d65366dc::t_799263a278f550 51,68-69
+ios-native/Alma/Relay/LanDirect.swift
+  s_11ead8d65366dc::t_ef22fccf736b71 88,140-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "c349a22a9101f75a60722e7c28cfcce0a3c4e600",
+  "prompts": {},
+  "sessions": {
+    "s_11ead8d65366dc": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "aed4d791-500c-4883-a38b-3f61870d0403",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_1e9ad316dd7bd1": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "44a5eeb0-2988-4ab0-82c0-24a1dfd1396b",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_5dc83cd5431c04": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "13c2badc-5155-4ea0-8397-612b253fbe74",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_6ae871bee1a4ce": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "f4e18b00-e67e-4097-a6d3-b93a77cab149",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  }
+}
