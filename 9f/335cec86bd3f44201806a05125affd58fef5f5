@@ -1,0 +1,36 @@
+android-native/app/src/main/java/me/yetone/alma/app/AppModel.kt
+  h_8fdacfa5eb780e 574,576,579,590,681,684
+android-native/app/src/main/java/me/yetone/alma/networking/Backend.kt
+  h_8fdacfa5eb780e 321-322
+android-native/app/src/main/java/me/yetone/alma/pairing/PairingLink.kt
+  h_8fdacfa5eb780e 27-32,185-187,197,200,204
+android-native/app/src/main/java/me/yetone/alma/relay/RelayTunnel.kt
+  h_8fdacfa5eb780e 130,263-265,529,644,677
+android-native/app/src/test/java/me/yetone/alma/pairing/PairingLanTest.kt
+  h_8fdacfa5eb780e 5,34-46
+desktop-native/internal/app/e2e_mr_layout_test.go
+  h_8fdacfa5eb780e 118-130,191-194
+desktop-native/internal/app/settings_mobilerelay.go
+  h_8fdacfa5eb780e 246,551,564,574,792-795
+ios-native/Alma/App/AppModel.swift
+  h_8fdacfa5eb780e 477,479,484,494,579,587
+ios-native/Alma/Networking/Backend.swift
+  h_8fdacfa5eb780e 271,273
+ios-native/Alma/Pairing/PairingLink.swift
+  h_8fdacfa5eb780e 24-29,176-179,192,195,201
+ios-native/Alma/Relay/RelayTunnel.swift
+  h_8fdacfa5eb780e 372,374-375,467,611-616,654,767-768,771-773
+ios-native/AlmaTests/PairingLanTests.swift
+  h_8fdacfa5eb780e 12-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "9f335cec86bd3f44201806a05125affd58fef5f5",
+  "prompts": {},
+  "humans": {
+    "h_8fdacfa5eb780e": {
+      "author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  }
+}
