@@ -16,6 +16,7 @@ server-go/internal/mobilerelay/lanpairing_test.go
   s_5dc83cd5431c04::t_09b88a3c5129fa 62,67,89,96,100,143-153,190,199
   s_1e9ad316dd7bd1::t_9b3699f2767ec0 22-25,29,33,36,197
   s_5067fab2c18e61::t_01c004b59e57cc 1-20,55-61,64-66,68-80,88,90-95,97-99,101,114-115,117-118,120,135-141,179-185,188-189,192-194,196,198
+  s_13a8b50303bcf0::t_55ccb1db60050b 202-213
 server-go/internal/server/lazy.go
   s_6ae871bee1a4ce::t_f54bbb73bebe94 469
 server-go/internal/mobilerelay/probe.go
@@ -31,6 +32,7 @@ server-go/internal/mobilerelay/lanpairing.go
 server-go/internal/mobilerelay/mobilerelay.go
   s_6ae871bee1a4ce::t_09bf2d59dbec54 129,167,174-176,301,305-306,317-325,327-334,341-343,423,493-495,522,527,542,544,554
   s_1e9ad316dd7bd1::t_6aa8b15a76c99c 304
+  s_13a8b50303bcf0::t_9b652f35fd4aae 541,543,551,555
 server-go/contract/ct_mobile_relay_test.go
   s_6ae871bee1a4ce::t_4e271f84536e07 91-92,94
 server-go/internal/mobilerelay/landirect.go
@@ -43,6 +45,7 @@ electron/server.ts
   s_6ae871bee1a4ce::t_8be3402cc4f3a5 175,4967,6503-6504,6580,6582,6663,21261-21262,43978-43985,43990,44000,44037,44051,44061,44065-44066,44074,44213-44214,44225-44233
   s_5dc83cd5431c04::t_1cbb89aafecf0a 43995
   s_1e9ad316dd7bd1::t_e4a3b51e36ef5d 44089
+  s_13a8b50303bcf0::t_a046a64fdfd16a 6587-6605,44026-44033
 electron/relay-e2e-responder.ts
   s_6ae871bee1a4ce::t_a6cc93e0fcda77 258,283
   s_5dc83cd5431c04::t_008f4ae7eb7813 507
@@ -53,6 +56,7 @@ electron/lan-direct-server.ts
   s_1e9ad316dd7bd1::t_dd68730ddd4aa1 25,94-106,114-119,124,126-128,132-140,454-457,460-461
   s_6ae871bee1a4ce::t_cee2f9d0db8307 111
   s_5dc83cd5431c04::t_c47465efd855d2 12,23-24,26,107-110,112-113,141,452-453,462,465,641
+  s_13a8b50303bcf0::t_2a9cd2a0c5a979 464
 server-go/internal/mobilerelay/relaysync_test.go
   s_6ae871bee1a4ce::t_575d2f08336b93 66-85
   s_1e125b55ed15d1::t_549adca3d737ba 64-65,86-91
@@ -73,6 +77,14 @@ server-go/internal/mobilerelay/runtime.go
       "agent_id": {
         "tool": "antigravity",
         "id": "aed4d791-500c-4883-a38b-3f61870d0403",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_13a8b50303bcf0": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "1feb5db0-273b-4090-bb68-8a88c867ef19",
         "model": "gemini-flash-worker-agy"
       },
       "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
@@ -130,6 +142,7 @@ server-go/internal/mobilerelay/runtime.go
     "t_17f7b52a8efc9f": 3,
     "t_1cbb89aafecf0a": 1,
     "t_28769b07f883be": 5,
+    "t_2a9cd2a0c5a979": 1,
     "t_2cdc7f40349f27": 5,
     "t_2cf6839d6d511a": 3,
     "t_2e98bf20804e15": 5,
@@ -148,6 +161,7 @@ server-go/internal/mobilerelay/runtime.go
     "t_52b6d76cbb9ceb": 5,
     "t_533152afecb13f": 3,
     "t_53e752ef9c8fa1": 5,
+    "t_55ccb1db60050b": 1,
     "t_55ea1da78d1dcb": 3,
     "t_571bb54cc80a49": 2,
     "t_575d2f08336b93": 5,
@@ -179,10 +193,13 @@ server-go/internal/mobilerelay/runtime.go
     "t_9aafec64da3c90": 3,
     "t_9b3699f2767ec0": 2,
     "t_9b3e1e01e074be": 1,
+    "t_9b652f35fd4aae": 1,
     "t_9f1f81421b503c": 2,
     "t_9f390c3ae4b0f0": 5,
     "t_9f7f49f2b791db": 5,
+    "t_a046a64fdfd16a": 1,
     "t_a6cc93e0fcda77": 3,
+    "t_b433e37edf2a7c": 1,
     "t_b44d194076353d": 3,
     "t_b59f620b96df5c": 3,
     "t_b7e9212e237b89": 5,
@@ -205,6 +222,7 @@ server-go/internal/mobilerelay/runtime.go
     "t_e933b8a0236594": 2,
     "t_e9fcf3804d6fb2": 5,
     "t_f54bbb73bebe94": 5,
-    "t_fa35cb498dba95": 3
+    "t_fa35cb498dba95": 3,
+    "t_fddaaf9ee21be7": 1
   }
 }
