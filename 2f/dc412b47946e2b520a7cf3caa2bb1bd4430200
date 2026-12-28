@@ -1,0 +1,50 @@
+shared/locales/zh.json
+  s_6ae871bee1a4ce::t_2cf6839d6d511a 2280-2287
+desktop-native/internal/i18n/locales/ru.json
+  s_6ae871bee1a4ce::t_59ab1c9378146a 2286-2293
+desktop-native/internal/app/settings_mobilerelay.go
+  s_6ae871bee1a4ce::t_bdf8675695205a 446-448,455,458-463,466-467,551-553,566,576,695-702,736-745,747-751,755-777,781
+  s_6ae871bee1a4ce::t_7bba843d5b3a20 245-246,746
+desktop-native/internal/api/settings_mobilerelay.go
+  s_6ae871bee1a4ce::t_e178733b5d647e 29
+shared/locales/ru.json
+  s_6ae871bee1a4ce::t_019524e8ae9818 2286-2293
+shared/locales/ja.json
+  s_6ae871bee1a4ce::t_17f7b52a8efc9f 2242-2249
+shared/locales/en.json
+  s_6ae871bee1a4ce::t_533152afecb13f 2282-2289
+desktop-native/internal/i18n/locales/zh.json
+  s_6ae871bee1a4ce::t_9aafec64da3c90 2280-2287
+desktop-native/internal/i18n/locales/en.json
+  s_6ae871bee1a4ce::t_cf648313250ed4 2282-2289
+desktop-native/internal/i18n/locales/ja.json
+  s_6ae871bee1a4ce::t_72d411c59d174e 2242-2249
+desktop-native/internal/app/e2e_mr_layout_test.go
+  s_6ae871bee1a4ce::t_99c331d95e8869 39-40,96,103-123,127-130,135-137
+  s_6ae871bee1a4ce::t_9f7f49f2b791db 32-37,124
+  s_1e125b55ed15d1::t_e0794fe83571e9 30-31,38,125-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "2fdc412b47946e2b520a7cf3caa2bb1bd4430200",
+  "prompts": {},
+  "sessions": {
+    "s_1e125b55ed15d1": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "a1e9875c-d571-4247-9a39-a9daa18ac230",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_6ae871bee1a4ce": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "f4e18b00-e67e-4097-a6d3-b93a77cab149",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  }
+}
