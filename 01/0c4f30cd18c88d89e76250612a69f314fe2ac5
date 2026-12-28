@@ -3,6 +3,7 @@ android-native/app/src/main/java/me/yetone/alma/relay/RelayTunnel.kt
   s_6ae871bee1a4ce::t_86bace9f4a6b62 314-315,527-529,534,614,657-664,674,947,1731
   s_1e9ad316dd7bd1::t_99898d425f652a 642-643,701,1792
   s_6ae871bee1a4ce::t_cd67032d6fd711 313
+  s_13a8b50303bcf0::t_481d946442b58a 679-680
 android-native/app/src/main/java/me/yetone/alma/networking/Backend.kt
   s_6ae871bee1a4ce::t_64b9902625e1f7 323
 ios-native/Alma/Pairing/PairingLink.swift
@@ -12,6 +13,7 @@ ios-native/Alma/Pairing/PairingLink.swift
   s_6ae871bee1a4ce::t_8fc7305bb28895 22
   s_1e9ad316dd7bd1::t_48fa827813afd7 17
   s_1e9ad316dd7bd1::t_92766290934969 64-66
+  s_13a8b50303bcf0::t_b2addb5c2c5db4 55-62,67-68
 ios-native/Alma/Pairing/PairingPresence.swift
   s_6ae871bee1a4ce::t_79c50752208394 52
 ios-native/AlmaTests/PairingLanTests.swift
@@ -26,6 +28,7 @@ ios-native/Alma/Relay/RelayTunnel.swift
   s_6ae871bee1a4ce::t_9f390c3ae4b0f0 374,656
   s_1e9ad316dd7bd1::t_3c074b1798fbf8 586,610-620,1874
   s_6ae871bee1a4ce::t_d4b57c8140c3bb 372
+  s_13a8b50303bcf0::t_b2addb5c2c5db4 756-757
 android-native/app/src/test/java/me/yetone/alma/pairing/PairingLanTest.kt
   s_6ae871bee1a4ce::t_db7ecf945f7ef7 19-20,23,25,58
   s_6ae871bee1a4ce::t_2e98bf20804e15 21-22,24,26-56
@@ -42,6 +45,7 @@ android-native/app/src/main/java/me/yetone/alma/pairing/PairingLink.kt
   s_1e9ad316dd7bd1::t_2fadc853158ad6 12
   s_6ae871bee1a4ce::t_7b92176c5e83d3 23
   s_1e9ad316dd7bd1::t_acc1f3b2ff7bee 70-72
+  s_13a8b50303bcf0::t_b2addb5c2c5db4 73-79
 android-native/app/src/main/java/me/yetone/alma/pairing/PairingPresence.kt
   s_6ae871bee1a4ce::t_8149dec0ad0f66 49
 android-native/app/src/main/java/me/yetone/alma/relay/LanDirect.kt
@@ -59,6 +63,14 @@ ios-native/Alma/Relay/LanDirect.swift
       "agent_id": {
         "tool": "antigravity",
         "id": "aed4d791-500c-4883-a38b-3f61870d0403",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_13a8b50303bcf0": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "1feb5db0-273b-4090-bb68-8a88c867ef19",
         "model": "gemini-flash-worker-agy"
       },
       "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
@@ -87,5 +99,10 @@ ios-native/Alma/Relay/LanDirect.swift
       },
       "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
     }
+  },
+  "trace_turns": {
+    "t_481d946442b58a": 1,
+    "t_a339a8eb293f81": 1,
+    "t_b2addb5c2c5db4": 1
   }
 }
