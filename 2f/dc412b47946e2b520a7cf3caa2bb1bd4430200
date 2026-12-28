@@ -23,6 +23,14 @@ desktop-native/internal/app/e2e_mr_layout_test.go
   s_6ae871bee1a4ce::t_99c331d95e8869 39-40,96,103-123,127-130,135-137
   s_6ae871bee1a4ce::t_9f7f49f2b791db 32-37,124
   s_1e125b55ed15d1::t_e0794fe83571e9 30-31,38,125-126
+shared/locales/vi.json
+  s_13a8b50303bcf0::t_7fff7bdbe3abd3 2259-2266
+shared/locales/zh-TW.json
+  s_13a8b50303bcf0::t_82e020d8a02709 2242-2249
+shared/locales/ko.json
+  s_13a8b50303bcf0::t_e5739eea24e98c 2282-2289
+shared/locales/tr.json
+  s_13a8b50303bcf0::t_85576954c8c70d 2274-2281
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -30,6 +38,14 @@ desktop-native/internal/app/e2e_mr_layout_test.go
   "base_commit_sha": "2fdc412b47946e2b520a7cf3caa2bb1bd4430200",
   "prompts": {},
   "sessions": {
+    "s_13a8b50303bcf0": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "1feb5db0-273b-4090-bb68-8a88c867ef19",
+        "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
     "s_1e125b55ed15d1": {
       "agent_id": {
         "tool": "antigravity",
@@ -46,5 +62,13 @@ desktop-native/internal/app/e2e_mr_layout_test.go
       },
       "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
     }
+  },
+  "trace_turns": {
+    "t_753fa649b0307b": 1,
+    "t_7fff7bdbe3abd3": 1,
+    "t_82e020d8a02709": 1,
+    "t_85576954c8c70d": 1,
+    "t_9f0d87e19b2551": 1,
+    "t_e5739eea24e98c": 1
   }
 }
