@@ -370,8 +370,10 @@ actor RelayTunnel {
     }
 
     private let lanOnly: Bool
+    private let lanChanged: Bool
 
-    init(origin: URL, code: String) {
+    init(origin: URL, code: String, lanChanged: Bool = false) {
+        self.lanChanged = lanChanged
         self.lanOnly = origin.scheme?.lowercased() == "alma"
         self.origin = origin
         self.code = code
@@ -463,7 +465,7 @@ actor RelayTunnel {
         } else {
             net = await network.current(waitingUpTo: .milliseconds(300))
         }
-        let plan = directPlan(net)
+        let plan = directPlan(net, dialEpoch: myEpoch)
         // "Tailscale only" (or LAN-only): the relay is never dialed, so a
         // missing direct road ends the connect with that reason.
         let useRelay = !lanOnly && RoutePreference.current.allowsRelay
@@ -607,7 +609,12 @@ actor RelayTunnel {
         let note: String
     }
 
-    private func directPlan(_ net: NetworkSnapshot?) -> DirectPlan {
+    // A new QR endpoint gets one race on this tunnel's first network.
+    static func preferRememberedRelay(lanChanged: Bool, dialEpoch: Int) -> Bool {
+        !lanChanged || dialEpoch != 1
+    }
+
+    private func directPlan(_ net: NetworkSnapshot?, dialEpoch: Int) -> DirectPlan {
         if !lanOnly {
             guard RoutePreference.current.allowsDirect else { return DirectPlan(direct: nil, note: "relay only (set in Settings)") }
             if RoutePreference.current == .tailnetOnly {
@@ -645,7 +652,7 @@ actor RelayTunnel {
             effectiveCandidates = candidates
         }
         let last = RouteMemory.last(code: code, network: net.key)
-        if !lanOnly, let last, last.route == .relay {
+        if !lanOnly, let last, last.route == .relay, Self.preferRememberedRelay(lanChanged: lanChanged, dialEpoch: dialEpoch) {
             return DirectPlan(direct: nil, note: "relay (the road last time on this network, \(last.age); direct is checked once ready)")
         }
         let remembered = last?.host.flatMap { h in effectiveCandidates.allHosts.contains(h) ? h : nil }
@@ -758,10 +765,13 @@ actor RelayTunnel {
             reach = LanReach(host: host, tailnet: candidates.isRemoteOnly(host))
             if reach.tailnet, tailnetLeftOut(net) { return nil }
         } else {
-            guard let found = await LanProbe.reach(candidates, timeout: Self.probeTimeout(net), overCellular: net.allowsCellularDirect, lanOnly: tailnetLeftOut(net)) else {
+            let misses = LanProbe.Misses()
+            guard let found = await LanProbe.reach(candidates, timeout: Self.probeTimeout(net), overCellular: net.allowsCellularDirect, lanOnly: tailnetLeftOut(net), misses: misses) else {
                 guard !Task.isCancelled else { return nil }
                 let suspended = AppPresence.wasBackgrounded(since: dialPresence)
-                Log.relay.info("route: Mac not reachable on the LAN (\(candidates.allHosts.joined(separator: ", ")):\(candidates.port)), probed in \((ContinuousClock.now - started).ms)\(suspended ? " (suspended)" : "")")
+                let whys = misses.text(candidates.allHosts)
+                let details = whys.isEmpty ? candidates.allHosts.joined(separator: ", ") : whys
+                Log.relay.info("route: Mac not reachable on the LAN, port \(candidates.port), probed in \((ContinuousClock.now - started).ms)\(suspended ? " (suspended)" : ""): \(details)")
                 if !suspended { noteLanFailure(net) }
                 return nil
             }

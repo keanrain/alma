@@ -21,6 +21,12 @@ struct PairingLink: Equatable, Sendable {
     var isLanOnly: Bool { e2e && target.scheme?.lowercased() == "alma" }
     var host: String { isLanOnly ? String(localized: "Local network") : (target.host ?? target.absoluteString) }
 
+    func changesLan(_ cached: LanCandidates?) -> Bool {
+        guard !isLanOnly, let lan else { return false }
+        guard let cached, cached.port == lan.port else { return true }
+        return Set(cached.hosts.map { $0.lowercased() }) != Set(lan.hosts.map { $0.lowercased() })
+    }
+
     static func parse(_ raw: String) -> PairingLink? {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let components = URLComponents(string: trimmed),
@@ -167,6 +173,10 @@ enum PairingStore {
 
     /// Saves a link, reusing the row of a Mac already paired with it.
     static func save(_ link: PairingLink) throws -> Pairing {
+        try saveWithLanChange(link).pairing
+    }
+
+    static func saveWithLanChange(_ link: PairingLink) throws -> (pairing: Pairing, lanChanged: Bool) {
         var all = rows()
         let existing = loadAll().first { $0.isSameMac(as: link) }
         let id = existing?.id ?? UUID().uuidString
@@ -179,14 +189,16 @@ enum PairingStore {
         let row = Row(id: id, target: link.target.absoluteString, e2e: link.e2e, pairedAt: now, name: existing?.name, deviceId: existing?.deviceId, noDisplay: existing?.noDisplay ?? false)
         if let i = all.firstIndex(where: { $0.id == id }) { all[i] = row } else { all.append(row) }
         write(all)
+        var changed = false
         if let lan = link.lan {
             let cached = link.isLanOnly ? nil : LanCandidateStore.load(code: link.code)
+            changed = link.changesLan(cached)
             let merged = cached.map {
                 LanCandidates(port: lan.port, hosts: lan.hosts, tailnet: $0.tailnet, publicHosts: $0.publicHosts)
             } ?? lan
             LanCandidateStore.save(merged, code: link.code)
         }
-        return Pairing(id: id, link: link, pairedAt: now, name: existing?.name, deviceId: existing?.deviceId, noDisplay: existing?.noDisplay ?? false)
+        return (Pairing(id: id, link: link, pairedAt: now, name: existing?.name, deviceId: existing?.deviceId, noDisplay: existing?.noDisplay ?? false), changed)
     }
 
     static func setIdentity(name: String?, deviceId: String?, noDisplay: Bool, for id: String) {

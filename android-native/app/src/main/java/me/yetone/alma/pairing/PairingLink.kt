@@ -24,6 +24,12 @@ data class PairingLink(val target: URI, val e2e: Boolean, val code: String, val 
     val isLanOnly: Boolean get() = e2e && target.scheme.equals("alma", ignoreCase = true)
     val host: String get() = if (isLanOnly) "Local network" else target.host ?: target.toString()
 
+    internal fun changesLan(cached: LanCandidates?): Boolean {
+        if (isLanOnly || lan == null) return false
+        return cached == null || cached.port != lan.port ||
+            cached.hosts.map { it.lowercase() }.toSet() != lan.hosts.map { it.lowercase() }.toSet()
+    }
+
     companion object {
         val LAN_ONLY_TARGET: URI = URI("alma://local")
 
@@ -176,7 +182,9 @@ object PairingStore {
         get() = Defaults.string(ACTIVE_KEY)
         set(v) { if (v == null) Defaults.remove(ACTIVE_KEY) else Defaults.set(ACTIVE_KEY, v) }
 
-    fun save(link: PairingLink): Pairing {
+    fun save(link: PairingLink): Pairing = saveWithLanChange(link).first
+
+    fun saveWithLanChange(link: PairingLink): Pair<Pairing, Boolean> {
         val all = rows().toMutableList()
         val existing = loadAll().firstOrNull { it.isSameMac(link) }
         val id = existing?.id ?: UUID.randomUUID().toString().uppercase()
@@ -186,12 +194,14 @@ object PairingStore {
         val i = all.indexOfFirst { it.id == id }
         if (i >= 0) all[i] = row else all.add(row)
         write(all)
+        var changed = false
         link.lan?.let { lan ->
             val cached = if (link.isLanOnly) null else LanCandidateStore.load(link.code)
+            changed = link.changesLan(cached)
             val merged = if (cached == null) lan else lan.copy(tailnet = cached.tailnet, publicHosts = cached.publicHosts)
             LanCandidateStore.save(merged, link.code)
         }
-        return Pairing(id, link, now, existing?.name, existing?.deviceId, existing?.noDisplay ?: false)
+        return Pairing(id, link, now, existing?.name, existing?.deviceId, existing?.noDisplay ?: false) to changed
     }
 
     fun setIdentity(name: String?, deviceId: String?, noDisplay: Boolean, id: String) {

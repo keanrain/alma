@@ -9,6 +9,19 @@ final class PairingLanTests: XCTestCase {
         PairingLink.parse(base + "&lan=" + json.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!)
     }
 
+    func testOnlyNewLanEndpointsOverrideRelayHistory() throws {
+        let link = try XCTUnwrap(PairingLink.parse(base + "&lan=" + valid))
+        let hosts = ["30.172.1.2", "mac.local"]
+        XCTAssertFalse(RelayTunnel.preferRememberedRelay(lanChanged: link.changesLan(nil), dialEpoch: 1))
+        XCTAssertTrue(RelayTunnel.preferRememberedRelay(lanChanged: link.changesLan(nil), dialEpoch: 2))
+        XCTAssertTrue(RelayTunnel.preferRememberedRelay(lanChanged: link.changesLan(link.lan), dialEpoch: 1))
+        XCTAssertTrue(link.changesLan(LanCandidates(port: 23020, hosts: hosts)))
+        XCTAssertTrue(link.changesLan(LanCandidates(port: 23019, hosts: ["old.local"])))
+        XCTAssertFalse(link.changesLan(LanCandidates(port: 23019, hosts: hosts, tailnet: ["100.64.0.1"])))
+        XCTAssertFalse(try XCTUnwrap(PairingLink.parse(base)).changesLan(link.lan))
+        XCTAssertFalse(try XCTUnwrap(PairingLink.parse("alma://connect?k=test&e2e=1&lan=" + valid)).changesLan(nil))
+    }
+
     func testScan() throws {
         let link = try XCTUnwrap(PairingLink.parse(base + "&lan=" + valid))
         let lan = try XCTUnwrap(link.lan)

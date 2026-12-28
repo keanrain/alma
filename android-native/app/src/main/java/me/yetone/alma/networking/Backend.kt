@@ -318,8 +318,8 @@ class DirectSocket(client: OkHttpClient, url: String) : BackendSocket {
 
 // MARK: - Relay
 
-class RelayBackend(origin: URI, code: String) : Backend {
-    val tunnel = RelayTunnel(origin, code)
+class RelayBackend(origin: URI, code: String, lanChanged: Boolean = false) : Backend {
+    val tunnel = RelayTunnel(origin, code, lanChanged)
     val host: String = if (origin.scheme.equals("alma", ignoreCase = true)) "Local network" else origin.host ?: origin.toString()
     override val displayName: String get() = host
     override val isEncrypted: Boolean get() = true

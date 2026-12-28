@@ -2,6 +2,7 @@ package me.yetone.alma.pairing
 
 import java.net.URLEncoder
 import me.yetone.alma.relay.LanCandidates
+import me.yetone.alma.relay.RelayTunnel
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -28,6 +29,19 @@ class PairingLanTest {
         val loopbackRelay = PairingLink.parse("alma://connect?u=http%3A%2F%2F127.0.0.1%3A1&k=abc&e2e=1" + good)!!
         assertFalse(loopbackRelay.isLanOnly)
         assertEquals("127.0.0.1", loopbackRelay.host)
+    }
+
+    @Test fun onlyNewLanEndpointsOverrideRelayHistory() {
+        val link = PairingLink.parse(base + good)!!
+        val old = LanCandidates(23019, listOf("30.172.1.2", "mac.local"), tailnet = listOf("100.64.0.1"))
+        assertFalse(RelayTunnel.preferRememberedRelay(link.changesLan(null), 1))
+        assertTrue(RelayTunnel.preferRememberedRelay(link.changesLan(null), 2))
+        assertTrue(RelayTunnel.preferRememberedRelay(link.changesLan(old), 1))
+        assertTrue(link.changesLan(old.copy(port = 23020)))
+        assertTrue(link.changesLan(old.copy(hosts = listOf("old.local"))))
+        assertFalse(link.changesLan(old))
+        assertFalse(PairingLink.parse(base)!!.changesLan(old))
+        assertFalse(PairingLink.parse("alma://connect?k=abc&e2e=1" + good)!!.changesLan(null))
     }
 
     @Test fun scanPreservesRelayAndCode() {
