@@ -35,6 +35,7 @@ type MobileRelayStatus struct {
 	AccountEmail  *string            `json:"accountEmail"`
 	State         string             `json:"state"`
 	LastError     *string            `json:"lastError"`
+	LanError      string             `json:"lanError"`
 	ConnectedAt   *int64             `json:"connectedAt"`
 	Phones        *MobileRelayPhones `json:"phones"`
 

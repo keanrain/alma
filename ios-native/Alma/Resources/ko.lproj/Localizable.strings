@@ -1272,6 +1272,7 @@
 "Skip Tailscale / VPN" = "Tailscale / VPN 사용 안 함";
 "Tailscale / VPN only" = "Tailscale / VPN만 사용";
 "Tailscale / VPN only: the computer didn't answer on its Tailscale or VPN address. Check that the VPN is on, on the phone and on the computer." = "Tailscale / VPN만 사용: 컴퓨터가 Tailscale 또는 VPN 주소에서 응답하지 않았어요. 휴대폰과 컴퓨터에서 VPN이 켜져 있는지 확인하세요.";
+"Couldn't reach this computer on the local network. Make sure your phone and computer are on the same network with Alma running." = "로컬 네트워크에서 이 컴퓨터에 연결할 수 없어요. 휴대폰과 컴퓨터가 같은 네트워크에 있고 컴퓨터에서 Alma가 실행 중인지 확인하세요.";
 "Relay only" = "Relay만 사용";
 "Send to" = "보낼 곳";
 

@@ -1272,6 +1272,7 @@
 "Skip Tailscale / VPN" = "不走 Tailscale / VPN";
 "Tailscale / VPN only" = "只走 Tailscale / VPN";
 "Tailscale / VPN only: the computer didn't answer on its Tailscale or VPN address. Check that the VPN is on, on the phone and on the computer." = "只走 Tailscale / VPN：电脑的 Tailscale 或虚拟局域网地址没有应答。请确认手机和电脑上的 VPN 都已打开。";
+"Couldn't reach this computer on the local network. Make sure your phone and computer are on the same network with Alma running." = "无法通过局域网连接这台电脑。请确认手机和电脑在同一网络下，并且电脑上的 Alma 正在运行。";
 "Relay only" = "仅中继";
 "Send to" = "发送到";
 

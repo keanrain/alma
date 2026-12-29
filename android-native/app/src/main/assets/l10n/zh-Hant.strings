@@ -1247,6 +1247,7 @@
 "Skip Tailscale / VPN" = "不走 Tailscale / VPN";
 "Tailscale / VPN only" = "只走 Tailscale / VPN";
 "Tailscale / VPN only: the computer didn't answer on its Tailscale or VPN address. Check that the VPN is on, on the phone and on the computer." = "只走 Tailscale / VPN：電腦的 Tailscale 或虛擬區域網位址沒有應答。請確認手機和電腦上的 VPN 都已開啟。";
+"Couldn't reach this computer on the local network. Make sure your phone and computer are on the same network with Alma running." = "無法透過區域網連線到這台電腦。請確認手機和電腦在同一個網路下，並且電腦上的 Alma 正在執行。";
 "Relay only" = "僅中繼";
 "No update is ready on the computer." = "電腦上還沒有可安裝的更新。";
 "The update isn't downloaded on the computer yet." = "電腦上的更新還沒下載完。";

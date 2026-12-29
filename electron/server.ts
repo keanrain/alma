@@ -4978,6 +4978,7 @@ export class APIServer {
     /** Same E2E tunnel as the relay, served on the LAN so a phone on the same Wi-Fi can skip the relay. */
     private lanDirect: LanDirectServer | null = null;
     private lanStarting?: Promise<void>;
+    private lanDirectError: string | null = null;
     private mobilePresence: MobileClientPresence;
     /** Phone WebSockets, closed when a phone is removed so the removed one learns at once. */
     private phoneSockets = new Set<WebSocket>();
@@ -44144,6 +44145,7 @@ ${result.logs}
             connectedAt: status.connectedAt,
             phones: this.getPairedPhonesStatus(status),
             lanFirewall: this.lanDirect?.firewall && this.lanDirect.port ? { name: this.lanDirect.firewall, port: this.lanDirect.port } : null,
+            lanError: this.lanDirectError,
         };
     }
 
@@ -44219,9 +44221,13 @@ ${result.logs}
             },
         });
         this.lanDirect = lanDirect;
+        this.lanDirectError = null;
         this.lanStarting = lanDirect.start().catch(error => {
             console.error('[LanDirect] Failed to start:', error);
-            if (this.lanDirect === lanDirect) this.lanDirect = null;
+            if (this.lanDirect === lanDirect) {
+                this.lanDirect = null;
+                this.lanDirectError = error instanceof Error ? error.message : String(error);
+            }
         });
     }
 
@@ -44263,6 +44269,7 @@ ${result.logs}
                 const link = this.mobileRelay;
                 this.lanDirect?.stop();
                 this.lanDirect = null;
+                this.lanDirectError = null;
                 this.mobileRelayAppliedConfig = key;
                 if (shouldRun && cfg.e2eEncryption) this.startLanDirect(cfg.connectCode, lanOnly);
                 link.apply(
@@ -44292,6 +44299,7 @@ ${result.logs}
             this.retiredMobileRelays = [];
             this.lanDirect?.stop();
             this.lanDirect = null;
+            this.lanDirectError = null;
             this.mobileRelayAppliedConfig = key;
             if (!shouldRun) return;
 

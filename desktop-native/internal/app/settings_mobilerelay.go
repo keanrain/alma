@@ -296,7 +296,10 @@ func (a *App) settingsMobileRelay(c *ui.Context, p *theme.Palette) {
 					link := mobileRelayStr(status.PairingLink)
 					dot := p.MutedForeground.Alpha(0.4)
 					label := T("settings.mobileRelay.localWaitingShort", "Waiting for network")
-					if link != "" {
+					switch {
+					case strings.TrimSpace(status.LanError) != "":
+						dot, label = p.Destructive, strings.TrimSpace(status.LanError)
+					case link != "":
 						dot, label = g5Green500, T("settings.mobileRelay.localReady", "Listening")
 					}
 					sRowOf(c.Key("mr-local"), p, sRowSpec{
@@ -488,21 +491,33 @@ func (a *App) mobileRelaySwitchRow(c *ui.Context, p *theme.Palette, st *mobileRe
 	title := T("settings.mobileRelay.switchTitle", "Use Alma from your phone")
 	spec := sRowSpec{title: title, desc: T("settings.mobileRelay.description", "Connects through a relay, so there are no ports to open.")}
 	if on {
-		dot, label := p.MutedForeground.Alpha(0.4), T("settings.mobileRelay.state.stopped", "Off")
-		switch v.status.State {
-		case "connecting":
-			dot, label = p.MutedForeground, T("settings.mobileRelay.state.connecting", "Connecting…")
-		case "connected":
-			dot, label = g5Green500, T("settings.mobileRelay.state.connected", "Connected")
-		case "error":
-			dot, label = p.Destructive, T("settings.mobileRelay.state.error", "Error")
-		case "replaced":
-			dot, label = g5Amber500, T("settings.mobileRelay.state.replaced", "Taken over")
-		}
-		spec.mark = func() { g5Dot(c, dot) }
-		spec.desc = label + " · " + mobileRelayHost(v.relayURL)
 		if v.local {
-			spec.desc = T("settings.mobileRelay.localActive", "Direct connection only · End-to-end encrypted")
+			dot := p.MutedForeground.Alpha(0.4)
+			switch {
+			case strings.TrimSpace(v.status.LanError) != "":
+				dot = p.Destructive
+				spec.desc = T("settings.mobileRelay.state.error", "Error") + " · " + T("settings.mobileRelay.localTitle", "Local network")
+			case mobileRelayStr(v.status.PairingLink) != "":
+				dot = g5Green500
+				spec.desc = T("settings.mobileRelay.localActive", "Direct connection only · End-to-end encrypted")
+			default:
+				spec.desc = T("settings.mobileRelay.localWaitingShort", "Waiting for network")
+			}
+			spec.mark = func() { g5Dot(c, dot) }
+		} else {
+			dot, label := p.MutedForeground.Alpha(0.4), T("settings.mobileRelay.state.stopped", "Off")
+			switch v.status.State {
+			case "connecting":
+				dot, label = p.MutedForeground, T("settings.mobileRelay.state.connecting", "Connecting…")
+			case "connected":
+				dot, label = g5Green500, T("settings.mobileRelay.state.connected", "Connected")
+			case "error":
+				dot, label = p.Destructive, T("settings.mobileRelay.state.error", "Error")
+			case "replaced":
+				dot, label = g5Amber500, T("settings.mobileRelay.state.replaced", "Taken over")
+			}
+			spec.mark = func() { g5Dot(c, dot) }
+			spec.desc = label + " · " + mobileRelayHost(v.relayURL)
 		}
 	}
 	switch {
@@ -666,8 +681,9 @@ func (a *App) mobileRelayPhonesGroup(c *ui.Context, p *theme.Palette, st *mobile
 	if paired {
 		title = T("settings.mobileRelay.phones.title", "Phones")
 	}
+	lanBlocked := status.Enabled && status.LANOnly && (st.qrImg == nil || strings.TrimSpace(status.LanError) != "")
 	sGroupActs(c.Key("mr-pair"), p, title, "", func() {
-		if !paired {
+		if !paired || lanBlocked {
 			return
 		}
 		icon, label := artXIPlus, T("settings.mobileRelay.phones.pair", "Pair a phone")
@@ -678,8 +694,12 @@ func (a *App) mobileRelayPhonesGroup(c *ui.Context, p *theme.Palette, st *mobile
 			st.pairOpen, st.appQR = !st.pairOpen, ""
 		}
 	}, func() {
-		if status.Enabled && status.LANOnly && st.qrImg == nil {
-			sDesc(c, p, T("settings.mobileRelay.localWaiting", "Waiting for a local network. Connect this computer to Wi-Fi or Ethernet to show the QR code."), 0)
+		if lanBlocked {
+			if msg := strings.TrimSpace(status.LanError); msg != "" {
+				sDesc(c, p, msg, 0).TextColor(p.Destructive)
+			} else {
+				sDesc(c, p, T("settings.mobileRelay.localWaiting", "Waiting for a local network. Connect this computer to Wi-Fi or Ethernet to show the QR code."), 0)
+			}
 		} else if !paired || st.pairOpen {
 			sBlock(c.Key("mr-pair-panel"), p, func() {
 				a.mobileRelayPairPanel(c, p, st, status.E2EEncryption != nil && *status.E2EEncryption)

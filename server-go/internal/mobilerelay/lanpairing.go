@@ -34,6 +34,11 @@ func pairingHosts(hostname string, adapters []lanAdapter) []string {
 // The live field stays inside the bridge.
 func (s *Syncer) AddLanPairing(live *jsonx.Object) {
 	live.Delete("lanPairing")
+	if err := s.lanError(); err != "" {
+		live.Set("lanError", err)
+	} else {
+		live.Set("lanError", nil)
+	}
 	port := s.current().Port()
 	if port == 0 {
 		return

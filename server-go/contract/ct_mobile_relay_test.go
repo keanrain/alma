@@ -19,7 +19,7 @@ import (
 var mobileRelayStatusShape = obj{
 	"enabled": "bool", "serverUrl": "string", "e2eEncryption": "bool", "connectUrl": "string|null", "pairingLink": "string|null",
 	"hasToken": "bool", "accountEmail": "string|null", "autoDeviceName": "string", "state": "string", "lastError": "string|null",
-	"connectedAt": "any", "phones": obj{"connectedNow": "bool", "lastSeenAt": "number|null", "devices": "array"}, "lanFirewall": "object|null",
+	"connectedAt": "any", "phones": obj{"connectedNow": "bool", "lastSeenAt": "number|null", "devices": "array"}, "lanFirewall": "object|null", "lanError": "string|null",
 }
 
 const ctRelayURL = "http://127.0.0.1:1"

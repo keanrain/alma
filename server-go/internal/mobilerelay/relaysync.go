@@ -90,6 +90,7 @@ type Syncer struct {
 	key     string
 	rest    string // key without the registration key
 	lan     *LanDirect
+	lanErr  string
 	closed  bool
 	typed   atomic.Pointer[[]string] // ManualTailnetHosts of the last sync
 }
@@ -151,6 +152,7 @@ func (s *Syncer) Sync(ctx context.Context) {
 	}
 	s.lan.Stop()
 	s.lan = nil
+	s.lanErr = ""
 	if cfg != nil && cfg.Val("e2eEncryption") == true {
 		code, _ := cfg.Val("connectCode").(string)
 		lan := NewLanDirect(LanDirectConfig{
@@ -161,11 +163,18 @@ func (s *Syncer) Sync(ctx context.Context) {
 		})
 		if err := lan.Start(); err != nil {
 			log.Printf("[LanDirect] Failed to start: %v", err)
+			s.lanErr = err.Error()
 		} else {
 			s.lan = lan
 		}
 	}
 	s.cfg.Relay.Apply(cfg)
+}
+
+func (s *Syncer) lanError() string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.lanErr
 }
 
 // manualTailnet is network.tailnetAddress as of the last sync: a settings

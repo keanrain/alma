@@ -2,6 +2,8 @@ package mobilerelay
 
 import (
 	"context"
+	"errors"
+	"net"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -177,6 +179,48 @@ func TestSyncerAppliesAndRunsLanDirect(t *testing.T) {
 	s.Sync(ctx)
 	if s.current() != nil || rt.Main().cfg.ConnectCode != "c3" {
 		t.Fatal("sync after Close")
+	}
+}
+
+func TestSyncerReportsLanStartError(t *testing.T) {
+	lanFixture(t)
+	okListen := lanListen
+	st := parseObj(t, `{"mobileRelay":{"enabled":true,"lanOnly":true,"connectCode":"c1"}}`)
+	rt := NewRuntime(RuntimeConfig{})
+	t.Cleanup(rt.Close)
+	s := NewSyncer(SyncerConfig{Relay: rt, Settings: func(context.Context) (*jsonx.Object, error) { return st, nil }})
+	t.Cleanup(s.Close)
+	ctx := context.Background()
+
+	lanListen = func(int) (net.Listener, error) { return nil, errors.New("bind failed") }
+	s.Sync(ctx)
+	if s.current() != nil {
+		t.Fatal("LAN direct reported listening after its listener failed")
+	}
+	live := jsonx.NewObject()
+	s.AddLanPairing(live)
+	if live.Val("lanError") != "bind failed" || live.Val("lanPairing") != nil {
+		t.Fatalf("failed start status: %s", jsonx.Marshal(live))
+	}
+
+	// A later sync that starts the listener clears the error and offers the QR.
+	lanListen = okListen
+	section, _ := relaySection(st)
+	section.Set("connectCode", "c2")
+	s.Sync(ctx)
+	live = jsonx.NewObject()
+	s.AddLanPairing(live)
+	if s.current() == nil || live.Val("lanError") != nil || live.Val("lanPairing") == nil {
+		t.Fatalf("recovered status: %s", jsonx.Marshal(live))
+	}
+
+	// Turning Remote Access off clears it too.
+	section.Set("enabled", false)
+	s.Sync(ctx)
+	live = jsonx.NewObject()
+	s.AddLanPairing(live)
+	if live.Val("lanError") != nil || live.Val("lanPairing") != nil {
+		t.Fatalf("off status: %s", jsonx.Marshal(live))
 	}
 }
 
