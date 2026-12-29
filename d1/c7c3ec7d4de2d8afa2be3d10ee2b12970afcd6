@@ -4,6 +4,7 @@ desktop-native/internal/i18n/locales/ru.json
   s_6ae871bee1a4ce::t_59ab1c9378146a 2092-2099
 desktop-native/internal/app/settings_mobilerelay.go
   s_6ae871bee1a4ce::t_bdf8675695205a 265,285-286,303,305,311-312
+  s_f6387ea053e694::t_4ef2d3e71aeaeb 245,266-277,283,289-302,304,306-310,334-337,472,497-499,672-674
 desktop-native/internal/api/settings_mobilerelay.go
   s_6ae871bee1a4ce::t_e178733b5d647e 29
 shared/locales/ru.json
@@ -22,6 +23,7 @@ desktop-native/internal/app/e2e_mr_layout_test.go
   s_6ae871bee1a4ce::t_99c331d95e8869 39-40,100-114,128,132-135,139-142,147-149
   s_6ae871bee1a4ce::t_9f7f49f2b791db 32-37,136
   s_1e125b55ed15d1::t_e0794fe83571e9 30-31,38,137-138
+  s_f6387ea053e694::t_078cbe8430a51c 93,115-127,129-131,197-200
 shared/locales/vi.json
   s_13a8b50303bcf0::t_7fff7bdbe3abd3 2082-2089
 shared/locales/zh-TW.json
@@ -30,6 +32,14 @@ shared/locales/ko.json
   s_13a8b50303bcf0::t_e5739eea24e98c 2086-2093
 shared/locales/tr.json
   s_13a8b50303bcf0::t_85576954c8c70d 2083-2090
+desktop-native/internal/i18n/locales/tr.json
+  s_f6387ea053e694::t_e394b04765cf28 2083-2090
+desktop-native/internal/i18n/locales/zh-TW.json
+  s_f6387ea053e694::t_e394b04765cf28 2077-2084
+desktop-native/internal/i18n/locales/vi.json
+  s_f6387ea053e694::t_e394b04765cf28 2082-2089
+desktop-native/internal/i18n/locales/ko.json
+  s_f6387ea053e694::t_e394b04765cf28 2086-2093
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -58,6 +68,14 @@ shared/locales/tr.json
         "tool": "antigravity",
         "id": "f4e18b00-e67e-4097-a6d3-b93a77cab149",
         "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_f6387ea053e694": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2c039-1a88-74c7-9471-5201b34c5de8",
+        "model": "deepseek-flash"
       },
       "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
     }
