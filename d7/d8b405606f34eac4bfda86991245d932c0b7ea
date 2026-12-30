@@ -46,6 +46,7 @@ electron/server.ts
   s_5dc83cd5431c04::t_1cbb89aafecf0a 44019
   s_1e9ad316dd7bd1::t_e4a3b51e36ef5d 44113
   s_13a8b50303bcf0::t_a046a64fdfd16a 6600-6618,44050-44057
+  s_f6387ea053e694::t_9e99f1b514c493 44203,44207,44222,44267,44269,44298-44299
 electron/relay-e2e-responder.ts
   s_6ae871bee1a4ce::t_a6cc93e0fcda77 258,283
   s_5dc83cd5431c04::t_008f4ae7eb7813 507
@@ -66,6 +67,9 @@ server-go/internal/mobilerelay/landirect_test.go
 server-go/internal/mobilerelay/runtime.go
   s_6ae871bee1a4ce::t_53e752ef9c8fa1 111
   s_1e125b55ed15d1::t_5ff4fb2c0b8c48 110,112-113
+  s_f6387ea053e694::t_eeafb3d7656b2b 115
+server-go/internal/mobilerelay/rtcdirect.go
+  s_f6387ea053e694::t_9e99f1b514c493 161
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -126,6 +130,14 @@ server-go/internal/mobilerelay/runtime.go
         "tool": "antigravity",
         "id": "f4e18b00-e67e-4097-a6d3-b93a77cab149",
         "model": "gemini-flash-worker-agy"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    },
+    "s_f6387ea053e694": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2c039-1a88-74c7-9471-5201b34c5de8",
+        "model": "deepseek-flash"
       },
       "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
     }
