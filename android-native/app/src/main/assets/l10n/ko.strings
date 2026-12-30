@@ -342,6 +342,8 @@
 "Needs Input" = "입력 필요";
 "Needs Remote Access" = "원격 접속 필요";
 "Not supported by this relay" = "이 relay에서는 지원되지 않아요";
+"Not available on local network" = "로컬 네트워크에서는 지원되지 않아요";
+"Push notifications require a relay. Local network connections don't support push notifications." = "푸시 알림은 릴레이를 통해서만 전송되며, 로컬 네트워크 연결에서는 지원되지 않아요.";
 "Your computer uses a self-hosted relay without push keys, so it can't notify this phone. Notifications reach the Alma app only through the Alma relay." = "컴퓨터가 푸시 키 없이 직접 호스팅한 relay를 사용하고 있어서 이 휴대폰에 알림을 보낼 수 없어요. Alma 앱은 Alma relay를 거쳐야만 알림을 받을 수 있어요.";
 "Needs You" = "입력 필요";
 "Needs input" = "입력 필요";
