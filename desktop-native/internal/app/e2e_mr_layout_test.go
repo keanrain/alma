@@ -101,20 +101,23 @@ func TestE2EMobileRelayLayout(t *testing.T) {
 			t.Fatal(err)
 		}
 		settle(800 * time.Millisecond)
-		if _, ok := tt.Find("Disable"); !ok || st.qrImg == nil || st.appQR != "" {
-			t.Fatalf("%s: missing direct pairing QR or disable action", scheme)
+		if st.qrImg == nil || st.appQR != "" {
+			t.Fatalf("%s: missing direct pairing QR", scheme)
 		}
-		for _, s := range []string{"Listening", "Local network", "End-to-end encryption"} {
+		for _, s := range []string{"Direct connection only · End-to-end encrypted", "End-to-end encryption"} {
 			if _, ok := tt.Find(s); !ok {
 				t.Errorf("%s direct on: no %q", scheme, s)
 			}
+		}
+		if _, ok := tt.Find("Disable"); ok {
+			t.Errorf("%s: unexpected duplicate Disable button during direct pairing", scheme)
 		}
 		if _, ok := tt.Find("Sign in with Google"); ok {
 			t.Errorf("%s: unexpected account prompt during direct pairing", scheme)
 		}
 		sAdvOpen["mobileRelay"] = true
 		settle(400 * time.Millisecond)
-		for _, s := range []string{"Device name", "Pairing link", "Disable"} {
+		for _, s := range []string{"Device name", "Pairing link"} {
 			if _, ok := tt.Find(s); !ok {
 				t.Errorf("%s direct on: no %q", scheme, s)
 			}

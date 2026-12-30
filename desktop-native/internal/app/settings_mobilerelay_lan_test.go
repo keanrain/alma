@@ -103,13 +103,18 @@ func TestRemoteAccessLanOnlyStates(t *testing.T) {
 	if n := greenLeftOf(t, sh, "Direct connection only · End-to-end encrypted"); n == 0 {
 		t.Error("lan listening: top switch dot is not green")
 	}
-	has("lan listening", "Listening", "Pair a phone")
+	has("lan listening", "Pair a phone", "End-to-end encryption")
+	hasNot("lan listening", "Disable")
 	sh.click(t, "Pair a phone")
 	sh.frames(8)
 	has("lan listening pair", "Install Alma on your phone", "Hide code")
 
 	lanErr := "listen tcp :23019: bind: permission denied"
 	set(base(map[string]any{"pairingLink": nil, "lanError": lanErr}))
-	has("lan error", lanErr)
-	hasNot("lan error", "Waiting for network", "Waiting for a local network", "Pair a phone", "Hide code")
+	has("lan error", "Couldn't start local network access", "Retry")
+	hasNot("lan error", lanErr, "Waiting for network", "Waiting for a local network", "Pair a phone", "Hide code")
+
+	set(base(map[string]any{"pairingLink": link, "lanFirewall": map[string]any{"name": "windows", "port": 23019}}))
+	has("lan firewall", "Firewall blocks local network connections")
+	hasNot("lan firewall", "Phones on this Wi-Fi go through the relay")
 }

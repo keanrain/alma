@@ -294,27 +294,8 @@ func (a *App) settingsMobileRelay(c *ui.Context, p *theme.Palette) {
 		if status.Enabled {
 			sGroup(c.Key("mr-relay"), p, T("settings.mobileRelay.connection", "Connection"), func() {
 				if v.local {
-					link := mobileRelayStr(status.PairingLink)
-					dot := p.MutedForeground.Alpha(0.4)
-					label := T("settings.mobileRelay.localWaitingShort", "Waiting for network")
-					switch {
-					case v.lanErr != "":
-						dot, label = p.Destructive, v.lanErr
-					case link != "":
-						dot, label = g5Green500, T("settings.mobileRelay.localReady", "Listening")
-					}
-					sRowOf(c.Key("mr-local"), p, sRowSpec{
-						title: T("settings.mobileRelay.localTitle", "Local network"),
-						desc:  label,
-						mark:  func() { g5Dot(c, dot) },
-						control: func() {
-							if sButton(c.Key("mr-disable"), p, btnOutlineSm, T("settings.mobileRelay.disable", "Disable"), st.busy).Clicked() {
-								a.mobileRelayPost(st, "disable", nil, nil)
-							}
-						},
-					})
 					if sSwitchRow(c.Key("mr-e2e"), p, T("settings.mobileRelay.e2eTitle", "End-to-end encryption"),
-						T("settings.mobileRelay.localE2EDescription", "Always on for local network connections. Without an HTTPS certificate on a local address, all traffic stays end-to-end encrypted."), true, true) {
+						T("settings.mobileRelay.localE2EDescription", "Always on for local network connections. All traffic between your phone and this computer stays end-to-end encrypted."), true, true) {
 						// locked on for local network connections
 					}
 					a.ws1UnlockRow(c, p) // ws1_unlock_windows.go: the lock screen from the phone
@@ -491,7 +472,13 @@ func (a *App) mobileRelaySwitchRow(c *ui.Context, p *theme.Palette, st *mobileRe
 	T := i18n.T
 	on := v.status.Enabled
 	title := T("settings.mobileRelay.switchTitle", "Use Alma from your phone")
-	spec := sRowSpec{title: title, desc: T("settings.mobileRelay.description", "Connects through a relay, so there are no ports to open.")}
+	tok := strings.TrimSpace(st.tokenInput)
+	can := on || v.custom || v.status.HasToken || tok != ""
+	desc := T("settings.mobileRelay.description", "Connects through a relay, so there are no ports to open.")
+	if !on && !can {
+		desc = T("settings.mobileRelay.offHint", "Sign in to connect from anywhere, or use Local network below.")
+	}
+	spec := sRowSpec{title: title, desc: desc}
 	if on {
 		if v.local {
 			dot := p.MutedForeground.Alpha(0.4)
@@ -528,8 +515,6 @@ func (a *App) mobileRelaySwitchRow(c *ui.Context, p *theme.Palette, st *mobileRe
 	case on && v.status.State == "error" && !v.refused:
 		spec.alert = v.lastErr
 	}
-	tok := strings.TrimSpace(st.tokenInput)
-	can := on || v.custom || v.status.HasToken || tok != ""
 	spec.control = func() {
 		if !w7DisabledSwitch(c.Key("mr-enable"), p, title, on, st.busy || !can) { // w7_misc.go
 			return
@@ -699,7 +684,16 @@ func (a *App) mobileRelayPhonesGroup(c *ui.Context, p *theme.Palette, st *mobile
 	}, func() {
 		if lanBlocked {
 			if v.lanErr != "" {
-				sDesc(c, p, v.lanErr, 0).TextColor(p.Destructive)
+				sRowOf(c.Key("mr-local-error"), p, sRowSpec{
+					title: T("settings.mobileRelay.localErrorTitle", "Couldn't start local network access"),
+					desc:  T("settings.mobileRelay.localError", "Check your firewall or try again."),
+					mark:  func() { g5Dot(c, p.Destructive) },
+					control: func() {
+						if sButton(c.Key("mr-local-retry"), p, btnOutlineSm, T("common.retry", "Retry"), st.busy).Clicked() {
+							a.mobileRelayPost(st, "enable", map[string]any{"lanOnly": true}, nil)
+						}
+					},
+				})
 			} else {
 				sDesc(c, p, T("settings.mobileRelay.localWaiting", "Waiting for a local network. Connect this computer to Wi-Fi or Ethernet to show the QR code."), 0)
 			}
@@ -712,7 +706,7 @@ func (a *App) mobileRelayPhonesGroup(c *ui.Context, p *theme.Palette, st *mobile
 		if paired {
 			a.n1PairedPhones(c, p, ph, refresh) // n1: a1b65834
 		}
-		a.y1LanFirewallHint(c, p, status.LanFirewall, refresh) // y1_firewall.go: + Windows
+		a.y1LanFirewallHint(c, p, status.LanFirewall, v.local, refresh) // y1_firewall.go: + Windows
 	})
 }
 
