@@ -1,0 +1,54 @@
+server-go/internal/mobilerelay/lanpairing.go
+  s_f6387ea053e694::t_b89b197c064b90 7,10-13,26-28,74
+ios-native/Alma/Pairing/PairingLink.swift
+  s_f6387ea053e694::t_20b9896c7f5452 190,195,197
+ios-native/Alma/Relay/RelayTunnel.swift
+  s_f6387ea053e694::t_f28927eec568f4 373,465,609,647
+android-native/app/src/main/java/me/yetone/alma/relay/LanDirect.kt
+  s_f6387ea053e694::t_46d893909579cc 205-215
+server-go/internal/mobilerelay/landirect.go
+  s_f6387ea053e694::t_4e1d9bc37af945 207-215,221-222
+ios-native/Alma/Relay/LanDirect.swift
+  s_f6387ea053e694::t_9ce3b0e6009caf 300-308
+desktop-native/internal/app/settings_mobilerelay.go
+  s_f6387ea053e694::t_8dbaad7a4ce3cc 246,285,295-296,477,492,669
+android-native/app/src/main/java/me/yetone/alma/pairing/PairingLink.kt
+  s_f6387ea053e694::t_2d91fe15937d7f 14,186,198,201,203
+electron/lan-direct-server.ts
+  s_f6387ea053e694::t_7dc49373fefbbf 119-124,128-129,144-145
+android-native/app/src/main/java/me/yetone/alma/app/AppModel.kt
+  s_f6387ea053e694::t_3a9f1290ca512e 580,582,585,596,693,696
+android-native/app/src/main/java/me/yetone/alma/relay/RelayTunnel.kt
+  s_f6387ea053e694::t_534de718656b1b 130,526,641,674
+ios-native/AlmaTests/PairingLanTests.swift
+  s_f6387ea053e694::t_5ac611548b391e 12,15,41-47,59-60
+ios-native/AlmaTests/LanDirectTests.swift
+  s_f6387ea053e694::t_e333328c93314f 216-226
+android-native/app/src/main/java/me/yetone/alma/networking/Backend.kt
+  s_f6387ea053e694::t_e664f4b5447351 321-322
+android-native/app/src/test/java/me/yetone/alma/pairing/PairingLanTest.kt
+  s_f6387ea053e694::t_4d2c6444cc9374 5-6,35,38,46-53
+  s_f6387ea053e694::t_203c974806351b 54-55
+server-go/internal/mobilerelay/mobilerelay.go
+  s_f6387ea053e694::t_966fbc94adf1d3 294-317,338,343-344,349
+ios-native/Alma/App/AppModel.swift
+  s_f6387ea053e694::t_77d0820de6a2a0 484,486,491,501,593,601
+ios-native/Alma/Networking/Backend.swift
+  s_f6387ea053e694::t_90e866dfd447fa 271,273
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "87e935b5e90d9d492ef2d3325b5befed7b7ceee3",
+  "prompts": {},
+  "sessions": {
+    "s_f6387ea053e694": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2c039-1a88-74c7-9471-5201b34c5de8",
+        "model": "deepseek-flash"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  }
+}
