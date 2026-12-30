@@ -127,7 +127,7 @@ class ResponseAcks {
 enum class MissedPong { Closed, Busy, AskAgain }
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class RelayTunnel(private val origin: URI, private val code: String, private val lanChanged: Boolean = false) {
+class RelayTunnel(private val origin: URI, private val code: String) {
     private val lanOnly: Boolean = origin.scheme.equals("alma", ignoreCase = true)
     private val actor = Dispatchers.Default.limitedParallelism(1)
     private val scope = CoroutineScope(SupervisorJob() + actor)
@@ -260,9 +260,6 @@ class RelayTunnel(private val origin: URI, private val code: String, private val
     }
 
     companion object {
-        // A new QR endpoint gets one race on this tunnel's first network.
-        internal fun preferRememberedRelay(lanChanged: Boolean, dialEpoch: Int) = !lanChanged || dialEpoch != 1
-
         const val HEARTBEAT_INTERVAL = 20_000L
         const val PONG_TIMEOUT = 10_000L
         /** The second ping a missed pong gets before the tunnel is given up. */
@@ -527,7 +524,7 @@ class RelayTunnel(private val origin: URI, private val code: String, private val
         watchNetwork()
         val started = now()
         val net = network.refresh() ?: network.current(300)
-        val plan = directPlan(net, myEpoch)
+        val plan = directPlan(net)
         // "Tailscale only" (or LAN-only): the relay is never dialed, so a
         // missing direct road ends the connect with that reason.
         val useRelay = !lanOnly && RoutePreference.current.allowsRelay
@@ -642,7 +639,7 @@ class RelayTunnel(private val origin: URI, private val code: String, private val
      *  candidates, where it failed a moment ago, and on a network where the
      *  relay was the road last time ([RouteMemory]); `tryDirect` still looks
      *  for the Mac once the relay is ready. */
-    private fun directPlan(net: NetworkSnapshot?, dialEpoch: Int): DirectPlan {
+    private fun directPlan(net: NetworkSnapshot?): DirectPlan {
         if (!lanOnly && !RoutePreference.current.allowsDirect) return DirectPlan(null, "relay only (set in Settings)")
         if (!lanOnly && RoutePreference.current == RoutePreference.TailnetOnly) {
             // Let the probe decide reachability, even on a network that
@@ -675,7 +672,7 @@ class RelayTunnel(private val origin: URI, private val code: String, private val
             candidates.copy(hosts = matched)
         } else candidates
         val last = RouteMemory.last(code, net.key)
-        if (!lanOnly && last?.route == TunnelRoute.Relay && preferRememberedRelay(lanChanged, dialEpoch)) {
+        if (!lanOnly && last?.route == TunnelRoute.Relay) {
             return DirectPlan(null, "relay (the road last time on this network, ${last.age}; direct is checked once ready)")
         }
         val remembered = last?.takeIf { it.host != null && it.host in effectiveCandidates.allHosts }?.let { m ->

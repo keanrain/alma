@@ -588,12 +588,12 @@ class AppModel private constructor(
     // Pairing
 
     fun pair(link: PairingLink) {
-        val (p, changed) = PairingStore.saveWithLanChange(link)
+        val p = PairingStore.save(link)
         pairings = PairingStore.loadAll()
-        switchTo(p.id, force = true, lanChanged = changed)
+        switchTo(p.id, force = true)
     }
 
-    fun switchTo(id: String, force: Boolean = false, lanChanged: Boolean = false) {
+    fun switchTo(id: String, force: Boolean = false) {
         val p = pairings.firstOrNull { it.id == id } ?: return
         if (!force && p.id == pairing?.id) return
         Log.app.info("switch to Mac ${p.id}")
@@ -604,7 +604,7 @@ class AppModel private constructor(
         resetMacState()
         pairing = p
         loadComposerPicks()
-        connect(lanChanged)
+        connect()
     }
 
     fun unpair() { pairing?.id?.let { forget(it) } }
@@ -703,10 +703,10 @@ class AppModel private constructor(
         agents = a
     }
 
-    fun connect(lanChanged: Boolean = false) {
+    fun connect() {
         val pairing = pairing ?: return
         if (backend != null) return
-        val b: Backend = if (pairing.link.e2e) RelayBackend(pairing.link.target, pairing.link.code, lanChanged) else DirectBackend(pairing.link.target)
+        val b: Backend = if (pairing.link.e2e) RelayBackend(pairing.link.target, pairing.link.code) else DirectBackend(pairing.link.target)
         backend = b
         me.yetone.alma.chat.LiveTranslator.attach(b)
         route = null

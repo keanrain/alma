@@ -202,6 +202,17 @@ object RouteMemory {
         if (all.remove(network) == null) return
         store(all, code)
     }
+
+    internal fun withoutRelay(all: Map<String, JsonValue>): Map<String, JsonValue> =
+        all.filterValues { it["route"]?.string != "relay" }
+
+    /** New LAN endpoints make every network race the direct road again. */
+    fun forgetRelay(code: String) {
+        val all = load(code)
+        val kept = withoutRelay(all)
+        if (kept.size == all.size) return
+        store(kept, code)
+    }
 }
 
 /**

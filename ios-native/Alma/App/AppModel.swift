@@ -489,14 +489,14 @@ final class AppModel {
 
     /// Pair with a Mac (again, if it is already on the list) and show it.
     func pair(with link: PairingLink) throws {
-        let (p, changed) = try PairingStore.saveWithLanChange(link)
+        let p = try PairingStore.save(link)
         pairings = PairingStore.loadAll()
-        switchTo(p.id, force: true, lanChanged: changed)
+        switchTo(p.id, force: true)
     }
 
     /// Show another paired Mac. Its conversations replace this one's; the
     /// Mac left behind keeps pushing, so its notifications still arrive.
-    func switchTo(_ id: String, force: Bool = false, lanChanged: Bool = false) {
+    func switchTo(_ id: String, force: Bool = false) {
         guard let p = pairings.first(where: { $0.id == id }) else { return }
         guard force || p.id != pairing?.id else { return }
         Log.app.info("switch to Mac \(p.id)")
@@ -506,7 +506,7 @@ final class AppModel {
         resetMacState()
         pairing = p
         loadMacPrefs()
-        connect(lanChanged: lanChanged)
+        connect()
     }
 
     /// Forget the Mac on screen.
@@ -600,7 +600,7 @@ final class AppModel {
 
     // MARK: Connection
 
-    func connect(lanChanged: Bool = false) {
+    func connect() {
         guard let pairing else { return }
         if backend != nil { return }
         let pairingId = pairing.id
@@ -608,7 +608,7 @@ final class AppModel {
             Task { @MainActor in self?.removedByMac(pairingId) }
         }
         let b: any Backend = pairing.link.e2e
-            ? RelayBackend(origin: pairing.link.target, code: pairing.link.code, identity: identity, lanChanged: lanChanged)
+            ? RelayBackend(origin: pairing.link.target, code: pairing.link.code, identity: identity)
             : DirectBackend(base: pairing.link.target, identity: identity)
         backend = b
         route = nil

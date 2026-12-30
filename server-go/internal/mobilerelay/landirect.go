@@ -204,14 +204,22 @@ func scanLanAdapters(adapters []lanAdapter) (primary, aliases, virtual []string)
 	return primary, aliases, virtual
 }
 
+// localHostName is the `${name}.local` host of a machine name, or "".
+func localHostName(hostname string) string {
+	name, _, _ := strings.Cut(localHostSuffix.ReplaceAllString(hostname, ""), ".")
+	if name == "" {
+		return ""
+	}
+	return name + ".local"
+}
+
 // lanHostsOf is lanHosts(hostname, interfaces): `${name}.local`, then every
 // valid IPv4 of a real adapter (en0 first, one per adapter before aliases);
 // a virtual adapter's private IPv4 only when there is no real one.
 func lanHostsOf(hostname string, adapters []lanAdapter) []string {
 	hosts := []string{}
-	name, _, _ := strings.Cut(localHostSuffix.ReplaceAllString(hostname, ""), ".")
-	if name != "" {
-		hosts = append(hosts, name+".local")
+	if local := localHostName(hostname); local != "" {
+		hosts = append(hosts, local)
 	}
 	primary, aliases, virtual := scanLanAdapters(adapters)
 	pick := virtual

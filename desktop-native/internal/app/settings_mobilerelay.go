@@ -243,6 +243,7 @@ func (a *App) settingsMobileRelay(c *ui.Context, p *theme.Palette) {
 	}
 	v.custom = v.relayURL != mobileRelayDefaultURL
 	v.local = status.Enabled && status.LANOnly
+	v.lanErr = strings.TrimSpace(status.LanError)
 	v.lastErr = mobileRelayStr(status.LastError)
 	v.refused = status.State == "error" && mobileRelayUnauthorizedRE.MatchString(v.lastErr)
 	if in := status.SignIn; in != nil {
@@ -287,7 +288,7 @@ func (a *App) settingsMobileRelay(c *ui.Context, p *theme.Palette) {
 		})
 
 		if st.qrImg != nil || v.local {
-			a.mobileRelayPhonesGroup(c, p, st, status)
+			a.mobileRelayPhonesGroup(c, p, st, v)
 		}
 
 		if status.Enabled {
@@ -297,8 +298,8 @@ func (a *App) settingsMobileRelay(c *ui.Context, p *theme.Palette) {
 					dot := p.MutedForeground.Alpha(0.4)
 					label := T("settings.mobileRelay.localWaitingShort", "Waiting for network")
 					switch {
-					case strings.TrimSpace(status.LanError) != "":
-						dot, label = p.Destructive, strings.TrimSpace(status.LanError)
+					case v.lanErr != "":
+						dot, label = p.Destructive, v.lanErr
 					case link != "":
 						dot, label = g5Green500, T("settings.mobileRelay.localReady", "Listening")
 					}
@@ -479,6 +480,7 @@ type mobileRelayView struct {
 	relayURL string // in use, without a trailing slash
 	custom   bool   // it is not Alma's
 	local    bool   // LAN-only direct pairing: no relay, E2E always on
+	lanErr   string // LAN direct listener failed to start
 	lastErr  string
 	refused  bool // the relay turned the account token or key down
 	expiring bool // the sign-in ends soon, and it takes the user to go on
@@ -494,7 +496,7 @@ func (a *App) mobileRelaySwitchRow(c *ui.Context, p *theme.Palette, st *mobileRe
 		if v.local {
 			dot := p.MutedForeground.Alpha(0.4)
 			switch {
-			case strings.TrimSpace(v.status.LanError) != "":
+			case v.lanErr != "":
 				dot = p.Destructive
 				spec.desc = T("settings.mobileRelay.state.error", "Error") + " · " + T("settings.mobileRelay.localTitle", "Local network")
 			case mobileRelayStr(v.status.PairingLink) != "":
@@ -673,15 +675,16 @@ func (a *App) mobileRelaySelfHostRow(c *ui.Context, p *theme.Palette) {
 // mobileRelayPhonesGroup is the paired phones and the code that pairs one.
 // Once a phone is paired the code stays away until it is asked for: it is
 // the key to this computer.
-func (a *App) mobileRelayPhonesGroup(c *ui.Context, p *theme.Palette, st *mobileRelayState, status *api.MobileRelayStatus) {
+func (a *App) mobileRelayPhonesGroup(c *ui.Context, p *theme.Palette, st *mobileRelayState, v mobileRelayView) {
 	T := i18n.T
+	status := v.status
 	ph := status.Phones
 	paired := ph != nil && (ph.ConnectedNow || ph.LastSeenAt != nil || len(ph.Devices) > 0)
 	title := T("settings.mobileRelay.pairTitle", "Pair your phone")
 	if paired {
 		title = T("settings.mobileRelay.phones.title", "Phones")
 	}
-	lanBlocked := status.Enabled && status.LANOnly && (st.qrImg == nil || strings.TrimSpace(status.LanError) != "")
+	lanBlocked := v.local && (st.qrImg == nil || v.lanErr != "")
 	sGroupActs(c.Key("mr-pair"), p, title, "", func() {
 		if !paired || lanBlocked {
 			return
@@ -695,8 +698,8 @@ func (a *App) mobileRelayPhonesGroup(c *ui.Context, p *theme.Palette, st *mobile
 		}
 	}, func() {
 		if lanBlocked {
-			if msg := strings.TrimSpace(status.LanError); msg != "" {
-				sDesc(c, p, msg, 0).TextColor(p.Destructive)
+			if v.lanErr != "" {
+				sDesc(c, p, v.lanErr, 0).TextColor(p.Destructive)
 			} else {
 				sDesc(c, p, T("settings.mobileRelay.localWaiting", "Waiting for a local network. Connect this computer to Wi-Fi or Ethernet to show the QR code."), 0)
 			}

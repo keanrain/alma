@@ -305,6 +305,30 @@ func nodeBase64(s string) []byte {
 	return out
 }
 
+// lanPairingQuery is the encoded {port, hosts} object the phone reads from
+// a pairing link.
+func lanPairingQuery(lan *jsonx.Object) string {
+	pairing := jsonx.NewRecord(2)
+	pairing.Set("port", lan.Val("port"))
+	pairing.Set("hosts", lan.Val("hosts"))
+	return mcpclient.EncodeURIComponent(string(jsonx.Marshal(pairing)))
+}
+
+// e2ePairingLink mirrors electron/lan-direct-server.ts e2ePairingLink.
+func e2ePairingLink(serverURL, connectCode string, lan *jsonx.Object, lanOnly bool) (string, bool) {
+	if lanOnly {
+		if lan == nil {
+			return "", false
+		}
+		return "alma://connect?k=" + mcpclient.EncodeURIComponent(connectCode) + "&e2e=1&lan=" + lanPairingQuery(lan), true
+	}
+	link := "alma://connect?u=" + mcpclient.EncodeURIComponent(serverURL) + "&k=" + mcpclient.EncodeURIComponent(connectCode) + "&e2e=1"
+	if lan != nil {
+		link += "&lan=" + lanPairingQuery(lan)
+	}
+	return link, true
+}
+
 // publicStatus is getMobileRelayPublicStatus: the config part from c, then
 // the live part Node reports.
 func publicStatus(c config, live *jsonx.Object) (*jsonx.Object, bool) {
@@ -325,26 +349,18 @@ func publicStatus(c config, live *jsonx.Object) (*jsonx.Object, bool) {
 	} else {
 		out.Set("connectUrl", nil)
 	}
+	lan, _ := live.Val("lanPairing").(*jsonx.Object)
 	switch {
 	case !paired:
 		out.Set("pairingLink", nil)
 	case c.lanOnly:
-		if lan, ok := live.Val("lanPairing").(*jsonx.Object); ok {
-			pairing := jsonx.NewRecord(2)
-			pairing.Set("port", lan.Val("port"))
-			pairing.Set("hosts", lan.Val("hosts"))
-			out.Set("pairingLink", "alma://connect?k="+mcpclient.EncodeURIComponent(c.connectCode)+"&e2e=1&lan="+mcpclient.EncodeURIComponent(string(jsonx.Marshal(pairing))))
+		if link, ok := e2ePairingLink("", c.connectCode, lan, true); ok {
+			out.Set("pairingLink", link)
 		} else {
 			out.Set("pairingLink", nil)
 		}
 	case c.e2e:
-		link := "alma://connect?u=" + mcpclient.EncodeURIComponent(c.serverURL) + "&k=" + mcpclient.EncodeURIComponent(c.connectCode) + "&e2e=1"
-		if lan, ok := live.Val("lanPairing").(*jsonx.Object); ok {
-			pairing := jsonx.NewRecord(2)
-			pairing.Set("port", lan.Val("port"))
-			pairing.Set("hosts", lan.Val("hosts"))
-			link += "&lan=" + mcpclient.EncodeURIComponent(string(jsonx.Marshal(pairing)))
-		}
+		link, _ := e2ePairingLink(c.serverURL, c.connectCode, lan, false)
 		out.Set("pairingLink", link)
 	default:
 		out.Set("pairingLink", "alma://connect?u="+mcpclient.EncodeURIComponent(c.serverURL+"/c/"+c.connectCode))

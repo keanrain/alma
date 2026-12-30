@@ -116,11 +116,17 @@ function scanLanAdapters(network: Interfaces): { primary: string[]; aliases: str
     return { primary, aliases, virtual };
 }
 
+/** The `${name}.local` host of a machine name, or "". */
+function localHostName(hostname: string): string {
+    const name = hostname.replace(/\.local\.?$/i, '').split('.')[0];
+    return name ? `${name}.local` : '';
+}
+
 /** `${hostname}.local` plus every valid IPv4 of a real adapter (en0 first, one per adapter before aliases), or virtual private IPv4s when none exist. Recomputed per call: DHCP moves addresses. */
 export function lanHosts(hostname: string = os.hostname(), networkInterfaces: Interfaces = os.networkInterfaces()): string[] {
     const hosts: string[] = [];
-    const name = hostname.replace(/\.local\.?$/i, '').split('.')[0];
-    if (name) hosts.push(`${name}.local`);
+    const local = localHostName(hostname);
+    if (local) hosts.push(local);
     const { primary, aliases, virtual } = scanLanAdapters(networkInterfaces);
     // Only virtual adapters left (a machine on a bridged VM network): better them than nothing.
     for (const address of primary.length ? [...primary, ...aliases] : virtual) {
@@ -135,7 +141,8 @@ function pairingHosts(hostname: string, network: Interfaces): string[] {
     if (!primary.length) return [];
     const qrLimit = 4;
     if (primary.length >= qrLimit) return primary.slice(0, qrLimit);
-    const names = lanHosts(hostname, {}).filter(host => /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.local$/.test(host));
+    const local = localHostName(hostname);
+    const names = local && /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.local$/.test(local) ? [local] : [];
     return [...new Set([...names, ...primary, ...aliases])].slice(0, qrLimit);
 }
 

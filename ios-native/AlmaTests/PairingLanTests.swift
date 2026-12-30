@@ -9,12 +9,10 @@ final class PairingLanTests: XCTestCase {
         PairingLink.parse(base + "&lan=" + json.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!)
     }
 
-    func testOnlyNewLanEndpointsOverrideRelayHistory() throws {
+    func testOnlyNewLanEndpointsCountAsChanged() throws {
         let link = try XCTUnwrap(PairingLink.parse(base + "&lan=" + valid))
         let hosts = ["30.172.1.2", "mac.local"]
-        XCTAssertFalse(RelayTunnel.preferRememberedRelay(lanChanged: link.changesLan(nil), dialEpoch: 1))
-        XCTAssertTrue(RelayTunnel.preferRememberedRelay(lanChanged: link.changesLan(nil), dialEpoch: 2))
-        XCTAssertTrue(RelayTunnel.preferRememberedRelay(lanChanged: link.changesLan(link.lan), dialEpoch: 1))
+        XCTAssertTrue(link.changesLan(nil))
         XCTAssertTrue(link.changesLan(LanCandidates(port: 23020, hosts: hosts)))
         XCTAssertTrue(link.changesLan(LanCandidates(port: 23019, hosts: ["old.local"])))
         XCTAssertFalse(link.changesLan(LanCandidates(port: 23019, hosts: hosts, tailnet: ["100.64.0.1"])))
@@ -40,6 +38,13 @@ final class PairingLanTests: XCTestCase {
 
     func testSaveStoresLanCandidatesAndDropsRemoteForLanOnly() throws {
         let code = "pairing-lan-test-\(UUID().uuidString)"
+        let relayNet = "home-\(code)", directNet = "cafe-\(code)"
+        RouteMemory.remember(code: code, network: relayNet, route: .relay, host: nil)
+        RouteMemory.remember(code: code, network: directNet, route: .direct, host: "192.168.1.2")
+        defer {
+            RouteMemory.forget(code: code, network: relayNet)
+            RouteMemory.forget(code: code, network: directNet)
+        }
         let relayLink = try XCTUnwrap(PairingLink.parse(base.replacingOccurrences(of: "k=test", with: "k=\(code)") + "&lan=" + valid))
         LanCandidateStore.save(LanCandidates(port: 23019, hosts: ["old.local"], tailnet: ["100.64.0.1"], publicHosts: ["203.0.114.1"]), code: code)
         let savedRelay = try PairingStore.save(relayLink)
@@ -51,6 +56,8 @@ final class PairingLanTests: XCTestCase {
             LanCandidateStore.load(code: code),
             LanCandidates(port: 23019, hosts: ["Mac.local", "30.172.1.2"], tailnet: ["100.64.0.1"], publicHosts: ["203.0.114.1"])
         )
+        XCTAssertNil(RouteMemory.last(code: code, network: relayNet))
+        XCTAssertEqual(RouteMemory.last(code: code, network: directNet)?.route, .direct)
 
         let localLink = try XCTUnwrap(PairingLink.parse("alma://connect?k=\(code)&e2e=1&lan=" + valid))
         let savedLocal = try PairingStore.save(localLink)

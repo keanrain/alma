@@ -268,9 +268,9 @@ final class RelayBackend: Backend, @unchecked Sendable {
     var displayName: String { host }
     var isEncrypted: Bool { true }
 
-    init(origin: URL, code: String, identity: BackendIdentity? = nil, lanChanged: Bool = false) {
+    init(origin: URL, code: String, identity: BackendIdentity? = nil) {
         self.identity = identity
-        tunnel = RelayTunnel(origin: origin, code: code, lanChanged: lanChanged)
+        tunnel = RelayTunnel(origin: origin, code: code)
         host = origin.scheme?.lowercased() == "alma" ? String(localized: "Local network") : (origin.host ?? origin.absoluteString)
     }
 

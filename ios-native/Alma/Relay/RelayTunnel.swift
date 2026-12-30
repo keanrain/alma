@@ -370,10 +370,8 @@ actor RelayTunnel {
     }
 
     private let lanOnly: Bool
-    private let lanChanged: Bool
 
-    init(origin: URL, code: String, lanChanged: Bool = false) {
-        self.lanChanged = lanChanged
+    init(origin: URL, code: String) {
         self.lanOnly = origin.scheme?.lowercased() == "alma"
         self.origin = origin
         self.code = code
@@ -465,7 +463,7 @@ actor RelayTunnel {
         } else {
             net = await network.current(waitingUpTo: .milliseconds(300))
         }
-        let plan = directPlan(net, dialEpoch: myEpoch)
+        let plan = directPlan(net)
         // "Tailscale only" (or LAN-only): the relay is never dialed, so a
         // missing direct road ends the connect with that reason.
         let useRelay = !lanOnly && RoutePreference.current.allowsRelay
@@ -609,12 +607,7 @@ actor RelayTunnel {
         let note: String
     }
 
-    // A new QR endpoint gets one race on this tunnel's first network.
-    static func preferRememberedRelay(lanChanged: Bool, dialEpoch: Int) -> Bool {
-        !lanChanged || dialEpoch != 1
-    }
-
-    private func directPlan(_ net: NetworkSnapshot?, dialEpoch: Int) -> DirectPlan {
+    private func directPlan(_ net: NetworkSnapshot?) -> DirectPlan {
         if !lanOnly {
             guard RoutePreference.current.allowsDirect else { return DirectPlan(direct: nil, note: "relay only (set in Settings)") }
             if RoutePreference.current == .tailnetOnly {
@@ -652,7 +645,7 @@ actor RelayTunnel {
             effectiveCandidates = candidates
         }
         let last = RouteMemory.last(code: code, network: net.key)
-        if !lanOnly, let last, last.route == .relay, Self.preferRememberedRelay(lanChanged: lanChanged, dialEpoch: dialEpoch) {
+        if !lanOnly, let last, last.route == .relay {
             return DirectPlan(direct: nil, note: "relay (the road last time on this network, \(last.age); direct is checked once ready)")
         }
         let remembered = last?.host.flatMap { h in effectiveCandidates.allHosts.contains(h) ? h : nil }

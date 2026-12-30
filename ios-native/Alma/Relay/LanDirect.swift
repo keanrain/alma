@@ -297,6 +297,15 @@ enum RouteMemory {
         guard all.removeValue(forKey: network) != nil else { return }
         store(all, code: code)
     }
+
+    /// New LAN endpoints make every network race the direct road again.
+    static func forgetRelay(code: String) {
+        var all = load(code: code)
+        let count = all.count
+        all = all.filter { $0.value.route != TunnelRoute.relay.rawValue }
+        guard all.count != count else { return }
+        store(all, code: code)
+    }
 }
 
 extension Duration {
