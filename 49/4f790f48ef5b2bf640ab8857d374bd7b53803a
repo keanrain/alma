@@ -1,0 +1,21 @@
+desktop-native/internal/app/settings_mobilerelay.go
+  s_f6387ea053e694::t_8dbaad7a4ce3cc 696
+  s_f6387ea053e694::t_8fa38f1eab3fe4 475-481
+  s_f6387ea053e694::t_dfd2e1433a1d8d 693-695
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "494f790f48ef5b2bf640ab8857d374bd7b53803a",
+  "prompts": {},
+  "sessions": {
+    "s_f6387ea053e694": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2c039-1a88-74c7-9471-5201b34c5de8",
+        "model": "deepseek-flash"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  }
+}

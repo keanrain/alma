@@ -1,0 +1,18 @@
+electron/server.ts
+  h_8fdacfa5eb780e 44265
+server-go/internal/mobilerelay/relaysync.go
+  h_8fdacfa5eb780e 137
+server-go/internal/mobilerelay/relaysync_test.go
+  h_8fdacfa5eb780e 206,216
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "20356be56468a59ef1ddde5e8d3bfd523df0bc27",
+  "prompts": {},
+  "humans": {
+    "h_8fdacfa5eb780e": {
+      "author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  }
+}

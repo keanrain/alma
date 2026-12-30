@@ -1,0 +1,50 @@
+electron/server.ts
+  s_f6387ea053e694::t_f380f71308b3cc 4981,44148,44224,44227-44230,44272,44302
+server-go/internal/mobilerelay/lanpairing.go
+  s_f6387ea053e694::t_7be2d22b4516e3 37-41
+desktop-native/internal/app/settings_mobilerelay.go
+  s_f6387ea053e694::t_2ed620a3cddea2 299-302,495-520,684,686,697-702
+ios-native/Alma/Resources/ko.lproj/Localizable.strings
+  s_f6387ea053e694::t_94776242be37a3 1275
+android-native/app/src/main/assets/l10n/zh-Hant.strings
+  s_f6387ea053e694::t_c4869698ff1df6 1250
+android-native/app/src/main/assets/l10n/ko.strings
+  s_f6387ea053e694::t_cc02635d5cf7dd 1275
+server-go/contract/ct_mobile_relay_test.go
+  s_f6387ea053e694::t_7e980f744fab6c 22
+desktop-native/internal/app/settings_mobilerelay_lan_test.go
+  s_f6387ea053e694::t_1cf4ca0365331c 1-115
+android-native/app/src/test/java/me/yetone/alma/support/L10nTest.kt
+  s_f6387ea053e694::t_5f1b0b6d29d597 5,26-37
+  s_f6387ea053e694::t_889cdd59716540 38-39
+desktop-native/internal/api/settings_mobilerelay.go
+  s_f6387ea053e694::t_9fcb3c41719d92 38
+android-native/app/src/main/assets/l10n/zh-Hans.strings
+  s_f6387ea053e694::t_d281a214278179 1250
+ios-native/Alma/Resources/zh-Hant.lproj/Localizable.strings
+  s_f6387ea053e694::t_c19ace7083aff0 1275
+server-go/internal/mobilerelay/relaysync_test.go
+  s_f6387ea053e694::t_ac78d75939f0d7 5-6,185-224
+  s_f6387ea053e694::t_0536a4ad980fa6 225-226
+ios-native/Alma/Resources/zh-Hans.lproj/Localizable.strings
+  s_f6387ea053e694::t_ade279d02f8264 1275
+server-go/internal/mobilerelay/relaysync.go
+  s_f6387ea053e694::t_d6f80dfaa5d590 93,155,166,174-177
+  s_f6387ea053e694::t_1b83e8bee14261 178-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "38cec83d27f4c15607d797a2d2822edfcb274e95",
+  "prompts": {},
+  "sessions": {
+    "s_f6387ea053e694": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2c039-1a88-74c7-9471-5201b34c5de8",
+        "model": "deepseek-flash"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  }
+}
