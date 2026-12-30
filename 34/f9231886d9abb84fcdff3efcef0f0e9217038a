@@ -1,0 +1,32 @@
+electron/server.ts
+  h_8fdacfa5eb780e 44265
+server-go/internal/mobilerelay/relaysync.go
+  h_8fdacfa5eb780e 137
+server-go/internal/mobilerelay/relaysync_test.go
+  h_8fdacfa5eb780e 206,216
+desktop-native/internal/app/settings_mobilerelay.go
+  s_f6387ea053e694::t_8dbaad7a4ce3cc 696
+  s_f6387ea053e694::t_8fa38f1eab3fe4 475-481
+  s_f6387ea053e694::t_dfd2e1433a1d8d 693-695
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "34f9231886d9abb84fcdff3efcef0f0e9217038a",
+  "prompts": {},
+  "humans": {
+    "h_8fdacfa5eb780e": {
+      "author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_f6387ea053e694": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2c039-1a88-74c7-9471-5201b34c5de8",
+        "model": "deepseek-flash"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  }
+}

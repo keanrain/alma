@@ -1,0 +1,20 @@
+ios-native/Alma/Settings/SettingsView.swift
+  s_f6387ea053e694::t_8fa38f1eab3fe4 180-189,259-263,497-508
+  s_f6387ea053e694::t_c6857738aa4876 141-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "6c48e706fff8cb237d4823709800b33adf97999c",
+  "prompts": {},
+  "sessions": {
+    "s_f6387ea053e694": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2c039-1a88-74c7-9471-5201b34c5de8",
+        "model": "deepseek-flash"
+      },
+      "human_author": "keanrain <17142811+keanrain@users.noreply.github.com>"
+    }
+  }
+}
