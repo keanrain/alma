@@ -44262,7 +44262,7 @@ ${result.logs}
                       ...(lanOnly ? [true] : []),
                   ])
                 : null;
-            if (key === this.mobileRelayAppliedConfig) return;
+            if (key === this.mobileRelayAppliedConfig && !this.lanDirectError) return;
 
             if (this.mobileRelay instanceof GoMobileRelayLink) {
                 // B17: the Go server dials the relay; LAN direct stays here.

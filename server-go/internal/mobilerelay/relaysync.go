@@ -134,7 +134,7 @@ func (s *Syncer) Sync(ctx context.Context) {
 		deviceName = s.cfg.DeviceName(st)
 	}
 	cfg, key := SyncConfig(st, deviceName, s.cfg.LogFile, now.UnixMilli())
-	if s.applied && key == s.key {
+	if s.applied && key == s.key && s.lanErr == "" {
 		return
 	}
 	rest := "null"
@@ -143,7 +143,7 @@ func (s *Syncer) Sync(ctx context.Context) {
 		bare.Delete("registrationKey")
 		rest = string(jsonx.Marshal(bare))
 	}
-	onlyKey := s.applied && rest == s.rest
+	onlyKey := s.applied && rest == s.rest && s.lanErr == ""
 	s.applied, s.key, s.rest = true, key, rest
 	if onlyKey {
 		// LAN direct does not use the relay's key: the phones at home stay.

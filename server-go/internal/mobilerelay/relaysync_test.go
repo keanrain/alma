@@ -203,10 +203,8 @@ func TestSyncerReportsLanStartError(t *testing.T) {
 		t.Fatalf("failed start status: %s", jsonx.Marshal(live))
 	}
 
-	// A later sync that starts the listener clears the error and offers the QR.
+	// A retry sync with the same settings restarts the listener and clears the error.
 	lanListen = okListen
-	section, _ := relaySection(st)
-	section.Set("connectCode", "c2")
 	s.Sync(ctx)
 	live = jsonx.NewObject()
 	s.AddLanPairing(live)
@@ -215,6 +213,7 @@ func TestSyncerReportsLanStartError(t *testing.T) {
 	}
 
 	// Turning Remote Access off clears it too.
+	section, _ := relaySection(st)
 	section.Set("enabled", false)
 	s.Sync(ctx)
 	live = jsonx.NewObject()
